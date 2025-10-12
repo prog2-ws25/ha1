@@ -89,6 +89,19 @@ class CalculatorTest {
     }
 
 
-    //TODO hier weitere Tests erstellen
+    @Test
+    @DisplayName("clear key sets screen to 0")
+    void testClearSetsScreenToZero() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(9);
+        calc.pressDigitKey(8);
+        calc.pressClearKey();
+
+        assertEquals("0", calc.readScreen());
+    }
+
+//TODO hier weitere Tests erstellen
 }
+
 
