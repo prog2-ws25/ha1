@@ -123,15 +123,14 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
     @Test
-    @DisplayName("should display result after subtracting positive from positive number")
-    void testSubtractionFromlargerNumber() {
+    @DisplayName("should keep number when equals pressed without operation")
+    void testEqualsWithoutOperation() {
         Calculator calc = new Calculator();
 
-        calc.pressDigitKey(6);
-        calc.pressBinaryOperationKey("-");
-        calc.pressDigitKey(7);
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey(); // nichts sollte sich ändern
 
-        String expected = "-1";
+        String expected = "5";
         String actual = calc.readScreen();
 
         assertEquals(expected, actual);
