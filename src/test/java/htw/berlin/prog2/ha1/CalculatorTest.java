@@ -90,5 +90,21 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+    @Test
+    @DisplayName("should show result after subtrakt two positive multi digit numbers.")
+    void testPositiveSubtraction() {
+        Calculator c = new Calculator();
+        c.pressDigitKey(4);
+        c.pressDigitKey(0);
+        c.pressBinaryOperationKey("-");
+        c.pressDigitKey(1);
+        c.pressDigitKey(0);
+        c.pressEqualsKey();
+
+        String expected = "30";
+        String actual = c.readScreen();
+        assertEquals(expected, actual);
+    }
+
 }
 
