@@ -14,6 +14,9 @@ public class Calculator {
 
     private String latestOperation = "";
 
+    private int clearCounter = 0;
+
+
     /**
      * @return den aktuellen Bildschirminhalt als String
      */
@@ -30,6 +33,7 @@ public class Calculator {
      */
     public void pressDigitKey(int digit) {
         if(digit > 9 || digit < 0) throw new IllegalArgumentException();
+        clearCounter = 0;
 
         if(screen.equals("0") || latestValue == Double.parseDouble(screen)) screen = "";
 
@@ -45,9 +49,16 @@ public class Calculator {
      * im Ursprungszustand ist.
      */
     public void pressClearKey() {
-        screen = "0";
-        latestOperation = "";
-        latestValue = 0.0;
+        if(clearCounter > 0){
+            screen = "0";
+            latestOperation = "";
+            latestValue = 0.0;
+            clearCounter = 0;
+        } else {
+            screen = "0";
+            clearCounter++;
+        }
+
     }
 
     /**
@@ -70,6 +81,7 @@ public class Calculator {
      * Beim Drücken der Taste wird direkt die Operation auf den aktuellen Zahlenwert angewendet und
      * der Bildschirminhalt mit dem Ergebnis aktualisiert.
      * @param operation "√" für Quadratwurzel, "%" für Prozent, "1/x" für Inversion
+     * Falls eine Inversion der Zahl 0 durchgeführt werden möchte, wird "Error" angezeigt
      */
     public void pressUnaryOperationKey(String operation) {
         latestValue = Double.parseDouble(screen);
