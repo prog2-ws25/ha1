@@ -106,5 +106,39 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
+    @Test
+    @DisplayName("should show no digit Number when using Integer.")
+    void testSquareRootWithIntegerResult() {
+        Calculator c = new Calculator();
+        c.pressDigitKey(2);
+        c.pressDigitKey(5);
+        c.pressUnaryOperationKey("√");
+        c.pressDigitKey(5);
+
+        String expected = "5";
+        String actual = c.readScreen();
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("should show no digit Number")
+    void testAdditionCompareFloatIntegerResult() {
+        Calculator c = new Calculator();
+        c.pressDigitKey(2);
+        c.pressDigitKey(5);
+        c.pressDotKey();
+        c.pressDigitKey(0);
+        c.pressUnaryOperationKey("+");
+        c.pressDigitKey(5);
+
+        String expected = "30";
+        String actual = c.readScreen();
+        assertEquals(expected, actual);
+    }
+
+
+
+
+
 }
 
