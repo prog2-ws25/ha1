@@ -27,6 +27,24 @@ class CalculatorTest {
     }
 
     @Test
+    @DisplayName("should display result after subtracting one positive multi-digit number from another positive multi-digit number")
+    void testNegativeSubtraction() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(0);
+        calc.pressDigitKey(0);
+        calc.pressBinaryOperationKey("-");
+        calc.pressDigitKey(5);
+        calc.pressDigitKey(0);
+        calc.pressEqualsKey();
+        String expected = "50";
+
+        String actual = calc.readScreen();
+        assertEquals(expected, actual);
+    }
+
+    @Test
     @DisplayName("should display result after getting the square root of two")
     void testSquareRoot() {
         Calculator calc = new Calculator();
