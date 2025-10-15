@@ -135,11 +135,23 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
-
-
-
-
-
-
+    @Test
+    @DisplayName("should show max 9 Numbers in a row")
+    void testNumberLength() {
+        Calculator c = new Calculator();
+        c.pressDigitKey(1);
+        c.pressDigitKey(2);
+        c.pressDigitKey(3);
+        c.pressDigitKey(4);
+        c.pressDigitKey(5);
+        c.pressDigitKey(6);
+        c.pressDigitKey(7);
+        c.pressDigitKey(8);
+        c.pressDigitKey(9);
+        c.pressDigitKey(9);
+        String expected = "123456789";
+        String actual = c.readScreen();
+        assertEquals(expected, actual);
+    }
 }
 
