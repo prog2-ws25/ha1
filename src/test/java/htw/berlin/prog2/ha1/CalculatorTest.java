@@ -109,6 +109,21 @@ class CalculatorTest {
     }
 
     //Teilaufgabe2
+    @Test
+    @DisplayName("should display result after subtracting two negative multi-digit numbers")
+    void SquareRootWithIntegerResult() {
+        Calculator calc = new Calculator();
 
+        calc.pressDigitKey(2);
+        calc.pressDigitKey(5);
+        calc.pressUnaryOperationKey("√");
+
+        calc.pressEqualsKey();
+
+        String expected = "5";
+        String actual = calc.readScreen();
+
+       assertEquals(expected, actual);
+    }
 }
 
