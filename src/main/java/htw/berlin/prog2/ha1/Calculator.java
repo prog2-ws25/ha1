@@ -31,7 +31,9 @@ public class Calculator {
     public void pressDigitKey(int digit) {
         if(digit > 9 || digit < 0) throw new IllegalArgumentException();
 
-        if(screen.equals("0") || latestValue == Double.parseDouble(screen)) screen = "";
+        if(screen.equals("0") || (latestValue == Double.parseDouble(screen) && !screen.contains("."))) {
+            screen = "";
+        }
 
         screen = screen + digit;
     }
@@ -94,7 +96,13 @@ public class Calculator {
      * Beim zweimaligem Drücken, oder wenn bereits ein Trennzeichen angezeigt wird, passiert nichts.
      */
     public void pressDotKey() {
-        if(!screen.contains(".")) screen = screen + ".";
+        if(!screen.contains(".")) {
+            if (screen.equals("0")) {
+                screen = "0.";
+            } else {
+                screen = screen + ".";
+            }
+        }
     }
 
     /**
@@ -105,6 +113,7 @@ public class Calculator {
      * entfernt und der Inhalt fortan als positiv interpretiert.
      */
     public void pressNegativeKey() {
+        if (screen.equals("0")) return;
         screen = screen.startsWith("-") ? screen.substring(1) : "-" + screen;
     }
 
