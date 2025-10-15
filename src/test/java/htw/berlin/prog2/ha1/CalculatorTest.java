@@ -113,7 +113,6 @@ class CalculatorTest {
         c.pressDigitKey(2);
         c.pressDigitKey(5);
         c.pressUnaryOperationKey("√");
-        c.pressDigitKey(5);
 
         String expected = "5";
         String actual = c.readScreen();
@@ -121,20 +120,22 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("should show no digit Number")
+    @DisplayName("should show no digit Number when using Integer")
     void testAdditionCompareFloatIntegerResult() {
         Calculator c = new Calculator();
         c.pressDigitKey(2);
         c.pressDigitKey(5);
         c.pressDotKey();
         c.pressDigitKey(0);
-        c.pressUnaryOperationKey("+");
+        c.pressBinaryOperationKey("+");
         c.pressDigitKey(5);
-
+        c.pressEqualsKey();
         String expected = "30";
         String actual = c.readScreen();
         assertEquals(expected, actual);
     }
+
+
 
 
 
