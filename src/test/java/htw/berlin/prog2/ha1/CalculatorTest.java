@@ -106,7 +106,26 @@ class CalculatorTest {
 
         assertEquals(expected, actual);
 
+    }
 
+    @Test
+    @DisplayName("should display result after multiplication of   positive und negative multi-digit numbers")
+    void testMultiplication() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(2);
+        calc.pressDigitKey(3);
+
+
+        calc.pressBinaryOperationKey("x");
+        calc.pressNegativeKey();
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(3);
+        calc.pressEqualsKey();
+
+        String expected = "-299";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
 
     }
 
