@@ -87,8 +87,28 @@ class CalculatorTest {
 
         assertEquals(expected, actual);
     }
-
-
+    //zum testen "gradle test" oder "./gradlew test"
     //TODO hier weitere Tests erstellen
+    //Teilaufgabe1
+    @Test
+    @DisplayName("should display result after subtracting two negative multi-digit numbers")
+    void testNegativeSubtraction() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(3);
+        calc.pressDigitKey(0);
+        calc.pressBinaryOperationKey("-");
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey();
+
+        String expected = "15";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    //Teilaufgabe2
+
 }
 
