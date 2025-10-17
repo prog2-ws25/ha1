@@ -91,7 +91,7 @@ class CalculatorTest {
 
     //TODO hier weitere Tests erstellen
     @Test
-    @DisplayName("should ")
+    @DisplayName("should display 0 after hitting the clear button")
     void testPressClearKeyOnce() {
         Calculator calc = new Calculator();
 
