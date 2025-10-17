@@ -15,6 +15,7 @@ public class Calculator {
     private String latestOperation = "";
 
     /**
+     *
      * @return den aktuellen Bildschirminhalt als String
      */
     public String readScreen() {
@@ -59,8 +60,37 @@ public class Calculator {
      * auf dem Bildschirm angezeigt. Falls hierbei eine Division durch Null auftritt, wird "Error" angezeigt.
      * @param operation "+" für Addition, "-" für Substraktion, "x" für Multiplikation, "/" für Division
      */
-    public void pressBinaryOperationKey(String operation)  {
-        latestValue = Double.parseDouble(screen);
+
+    public void pressBinaryOperationKey(String operation) {
+        double currentValue = Double.parseDouble(screen);
+
+        if (!latestOperation.isEmpty()) {
+            double result = switch (latestOperation) {
+                case "+" -> latestValue + currentValue;
+                case "-" -> latestValue - currentValue;
+                case "x" -> latestValue * currentValue;
+                case "/" -> {
+                    if (currentValue == 0) {
+                        screen = "Error";
+                        latestOperation = "";
+                        latestValue = 0.0;
+                        yield 0.0;
+                    } else yield latestValue / currentValue;
+                }
+                default -> throw new IllegalArgumentException();
+            };
+
+            screen = Double.toString(result);
+
+            if (screen.endsWith(".0")) {
+                screen = screen.replace(".0", "");
+            }
+
+            latestValue = result;
+        } else {
+            latestValue = currentValue;
+        }
+
         latestOperation = operation;
     }
 
@@ -72,17 +102,20 @@ public class Calculator {
      * @param operation "√" für Quadratwurzel, "%" für Prozent, "1/x" für Inversion
      */
     public void pressUnaryOperationKey(String operation) {
-        latestValue = Double.parseDouble(screen);
-        latestOperation = operation;
-        var result = switch(operation) {
-            case "√" -> Math.sqrt(Double.parseDouble(screen));
-            case "%" -> Double.parseDouble(screen) / 100;
-            case "1/x" -> 1 / Double.parseDouble(screen);
+        double currentValue = Double.parseDouble(screen);
+
+        double result = switch (operation) {
+            case "√" -> Math.sqrt(currentValue);
+            case "%" -> currentValue / 100;
+            case "1/x" -> 1 / currentValue;
             default -> throw new IllegalArgumentException();
         };
+
+        if (Double.isNaN(result) || Double.isInfinite(result)) {
+            screen = "Error";
+            return;
+        }
         screen = Double.toString(result);
-        if(screen.equals("NaN")) screen = "Error";
-        if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
 
     }
 
