@@ -77,7 +77,32 @@ public class Calculator {
         var result = switch(operation) {
             case "√" -> Math.sqrt(Double.parseDouble(screen));
             case "%" -> Double.parseDouble(screen) / 100;
-            case "1/x" -> 1 / Double.parseDouble(screen);
+
+
+
+            case "1/x" -> {
+
+                /** Ausnahmefall: Wenn durch 0 geteilt wird muss Error angezeigt werden
+                 *
+                 */
+
+                double value = Double.parseDouble(screen);
+                if (value == 0) {
+                    screen = "Error";
+                    yield Double.NaN;
+
+                    /** Ansonsten rechne normal geteilt
+                     *
+                     */
+
+                } else {
+                    yield 1 / value;
+                }
+            }
+
+
+
+
             default -> throw new IllegalArgumentException();
         };
         screen = Double.toString(result);
@@ -123,6 +148,12 @@ public class Calculator {
             case "-" -> latestValue - Double.parseDouble(screen);
             case "x" -> latestValue * Double.parseDouble(screen);
             case "/" -> latestValue / Double.parseDouble(screen);
+
+/** Ausnahmefall: Wenn es keine latest Operation gibt dann behalte die Zahl auf dem Screen bei
+ *
+ */
+            case "" -> Double.parseDouble(screen);
+
             default -> throw new IllegalArgumentException();
         };
         screen = Double.toString(result);
