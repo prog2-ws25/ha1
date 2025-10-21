@@ -90,5 +90,78 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
-}
 
+
+    @Test
+    @DisplayName("should display correct percentage result for a decimal number")
+    void testPercentage() {
+
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(3);
+        calc.pressDigitKey(6);
+        calc.pressDotKey();
+        calc.pressDigitKey(7);
+
+        calc.pressUnaryOperationKey("%");
+
+
+
+        String expected = "0.36700000";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+
+    }
+
+
+    @Test
+    @DisplayName("should clear screen after pressing equals and then entering a new number but it doesnt")
+    void testClearScreenAfterEquals() {
+
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(1);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey();    //Das Ergebnis ist jzt 6
+
+        calc.pressDigitKey(3);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(7);
+        calc.pressEqualsKey();
+
+
+        String expected = "10";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+
+    }
+
+
+    @Test
+    @DisplayName("should display error when inverting zero but it shows Infinity")
+    void testInverseOfZero() {
+
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(0);
+        calc.pressUnaryOperationKey("1/x");
+
+
+
+        String expected = "Error";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+
+    }
+
+
+
+
+
+
+
+
+
+
+}
