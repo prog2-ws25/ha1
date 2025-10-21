@@ -14,6 +14,10 @@ public class Calculator {
 
     private String latestOperation = "";
 
+    private double lastOperand = 0; // Variable soll sich rechten Wert merken
+
+
+
     /**
      * @return den aktuellen Bildschirminhalt als String
      */
@@ -105,7 +109,10 @@ public class Calculator {
      * entfernt und der Inhalt fortan als positiv interpretiert.
      */
     public void pressNegativeKey() {
+
         screen = screen.startsWith("-") ? screen.substring(1) : "-" + screen;
+
+
     }
 
     /**
@@ -118,14 +125,27 @@ public class Calculator {
      * und das Ergebnis direkt angezeigt.
      */
     public void pressEqualsKey() {
-        var result = switch(latestOperation) {
-            case "+" -> latestValue + Double.parseDouble(screen);
-            case "-" -> latestValue - Double.parseDouble(screen);
-            case "x" -> latestValue * Double.parseDouble(screen);
-            case "/" -> latestValue / Double.parseDouble(screen);
-            default -> throw new IllegalArgumentException();
-        };
-        screen = Double.toString(result);
+
+        double result = Double.parseDouble(screen);
+
+        if (!latestOperation.isEmpty()) { // wenn z.B. 2= eingegeben wurde wird das geskippt
+            if (lastOperand == 0) {
+                lastOperand = result; //speichert den rechten Operand, wenn es das erste mal = ist (bei 3+2 wird 2 gespeichert)
+            }
+            switch (latestOperation) {
+                case "+" -> result = latestValue + lastOperand;
+                case "-" -> result = latestValue - lastOperand;
+                case "x" -> result = latestValue * lastOperand;
+                case "/" -> result = latestValue / lastOperand;
+                //default -> Double.parseDouble(screen);
+                //default -> throw new IllegalArgumentException();
+            }
+            latestValue = result; // Ergebnis neuer linker Operand
+        }
+
+
+        screen = Double.toString(result); //Ergebnis wird angezeigt
+
         if(screen.equals("Infinity")) screen = "Error";
         if(screen.endsWith(".0")) screen = screen.substring(0,screen.length()-2);
         if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
