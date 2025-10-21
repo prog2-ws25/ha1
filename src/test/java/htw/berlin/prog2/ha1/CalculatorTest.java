@@ -88,6 +88,42 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
+    @Test
+    @DisplayName("should convert number to percent")
+    void testPercentUnary() {
+    Calculator calc = new Calculator();
+
+    calc.pressDigitKey(5);
+    calc.pressDigitKey(0);
+    calc.pressUnaryOperationKey("%");
+
+    assertEquals("0.5", calc.readScreen());
+}
+
+@Test
+@DisplayName("should show Error when inverting zero (1/x)")
+void testInversionOfZeroShowsError() {
+    Calculator calc = new Calculator();
+
+    calc.pressDigitKey(0);
+    calc.pressUnaryOperationKey("1/x");
+
+    assertEquals("Error", calc.readScreen());
+}
+
+@Test
+@DisplayName("should not show -0 when toggling sign on zero")
+void testNegativeKeyOnZero() {
+    Calculator calc = new Calculator();
+
+    // Anfangszustand Screen zeigt "0"
+    calc.pressNegativeKey();
+
+    String expected = "0";     // Online-Calculator zeigt "0", nicht "-0"
+    String actual = calc.readScreen();
+
+    assertEquals(expected, actual);
+}
 
     //TODO hier weitere Tests erstellen
 }
