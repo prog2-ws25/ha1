@@ -71,14 +71,20 @@ public class Calculator {
      * Quadratwurzel, Prozent, Inversion, welche nur einen Operanden benötigen.
      * Beim Drücken der Taste wird direkt die Operation auf den aktuellen Zahlenwert angewendet und
      * der Bildschirminhalt mit dem Ergebnis aktualisiert.
+     * Bei der Prozenttaste (%) wird der aktuelle Wert als prozentualer Anteil des zuvor eingegebenen
+     * Operanden interpretiert, um eine kontextabhängige Berechnung zu ermöglichen.
      * @param operation "√" für Quadratwurzel, "%" für Prozent, "1/x" für Inversion
      */
     public void pressUnaryOperationKey(String operation) {
-        latestValue = Double.parseDouble(screen);
-        latestOperation = operation;
+        if (!operation.equals("%")) {
+            latestValue = Double.parseDouble(screen);
+        }
+        if (!operation.equals("%")) {
+            latestOperation = operation;
+        }
         var result = switch(operation) {
             case "√" -> Math.sqrt(Double.parseDouble(screen));
-            case "%" -> Double.parseDouble(screen) / 100;
+            case "%" -> latestValue * Double.parseDouble(screen) / 100;
             case "1/x" -> 1 / Double.parseDouble(screen);
             default -> throw new IllegalArgumentException();
         };
@@ -119,6 +125,9 @@ public class Calculator {
      * Wird die Taste "=" anschließend erneut gedrückt (ohne dass neue Ziffern oder Operatoren
      * eingegeben werden), so wiederholt der Rechner die zuletzt ausgeführte Operation
      * mit demselben zweiten Operanden und zeigt das neue Ergebnis an.
+     * Falls zuvor eine Prozentrechnung durchgeführt wurde, wird das Ergebnis unter
+     * Berücksichtigung des prozentualen Anteils der vorherigen Zahl berechnet.
+     * @see #pressUnaryOperationKey(String)
      */
     public void pressEqualsKey() {
         if (latestOperation.isEmpty()) return;
@@ -135,6 +144,7 @@ public class Calculator {
             case "-" -> latestValue - lastOperand;
             case "x" -> latestValue * lastOperand;
             case "/" -> lastOperand == 0 ? Double.NaN : latestValue / lastOperand;
+            case "%" -> latestValue + (latestValue * lastOperand / 100); // ✅ NEU: Prozentfall behandeln
             default -> throw new IllegalArgumentException();
         };
 
