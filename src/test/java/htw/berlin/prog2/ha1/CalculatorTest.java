@@ -90,5 +90,115 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
-}
 
+   /* @Test
+    @DisplayName("should display result after adding a positiv multi-digit number and a negative multi-digit number")
+    void testNegativeKey() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(4);
+        calc.pressBinaryOperationKey("+");
+        calc.pressNegativeKey();
+        calc.pressDigitKey(3);
+        calc.pressEqualsKey();
+
+        String expected = "1";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+        //failed
+    }
+    */
+
+    @Test
+    @DisplayName("should display result after multiply two positiv multi-digit numbers")
+    void testPositiveMultiply() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(7);
+        calc.pressBinaryOperationKey("x");
+        calc.pressDigitKey(2);
+        calc.pressEqualsKey();
+
+        String expected = "14";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+        //funktioniert
+    }
+
+    @Test
+    @DisplayName("should display multi-digit number")
+    void test() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(2);
+        calc.pressEqualsKey();
+
+        String expected = "2";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+        //Fehler wurde behoben
+    }
+
+   /*
+    @Test
+    @DisplayName("should display result after adding 3 multi-digit numbers")
+    void testAddingThreeNumbers() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(2);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(2);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(2);
+        calc.pressEqualsKey();
+
+        String expected = "6";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+        //failed
+    }
+    */
+
+    /*
+    @Test
+    @DisplayName("should not ...")
+    void testSpace() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDotKey();
+        calc.pressDigitKey(2);
+        calc.pressEqualsKey();
+
+        String expected = "5.2";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+        //fehler
+    }
+     */
+
+    @Test
+    @DisplayName("should display result after pressing the EqualsKey twice after an addition")
+    void testDoubleEqualsKey() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(2);
+        calc.pressEqualsKey();
+        calc.pressEqualsKey();
+
+        String expected = "9";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+        //fehler wurde behoben
+    }
+
+}
