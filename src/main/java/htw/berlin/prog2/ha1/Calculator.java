@@ -14,6 +14,8 @@ public class Calculator {
 
     private String latestOperation = "";
 
+    private double lastOperand; //merkt sich den zweiten Operand
+
     /**
      * @return den aktuellen Bildschirminhalt als String
      */
@@ -69,14 +71,20 @@ public class Calculator {
      * Quadratwurzel, Prozent, Inversion, welche nur einen Operanden benötigen.
      * Beim Drücken der Taste wird direkt die Operation auf den aktuellen Zahlenwert angewendet und
      * der Bildschirminhalt mit dem Ergebnis aktualisiert.
+     * Bei der Prozenttaste (%) wird der aktuelle Wert als prozentualer Anteil des zuvor eingegebenen
+     * Operanden interpretiert, um eine kontextabhängige Berechnung zu ermöglichen.
      * @param operation "√" für Quadratwurzel, "%" für Prozent, "1/x" für Inversion
      */
     public void pressUnaryOperationKey(String operation) {
-        latestValue = Double.parseDouble(screen);
-        latestOperation = operation;
+        if (!operation.equals("%")) {
+            latestValue = Double.parseDouble(screen);
+        }
+        if (!operation.equals("%")) {
+            latestOperation = operation;
+        }
         var result = switch(operation) {
             case "√" -> Math.sqrt(Double.parseDouble(screen));
-            case "%" -> Double.parseDouble(screen) / 100;
+            case "%" -> latestValue * Double.parseDouble(screen) / 100;
             case "1/x" -> 1 / Double.parseDouble(screen);
             default -> throw new IllegalArgumentException();
         };
@@ -111,23 +119,43 @@ public class Calculator {
     /**
      * Empfängt den Befehl der gedrückten "="-Taste.
      * Wurde zuvor keine Operationstaste gedrückt, passiert nichts.
-     * Wurde zuvor eine binäre Operationstaste gedrückt und zwei Operanden eingegeben, wird das
-     * Ergebnis der Operation angezeigt. Falls hierbei eine Division durch Null auftritt, wird "Error" angezeigt.
-     * Wird die Taste weitere Male gedrückt (ohne andere Tasten dazwischen), so wird die letzte
-     * Operation (ggf. inklusive letztem Operand) erneut auf den aktuellen Bildschirminhalt angewandt
-     * und das Ergebnis direkt angezeigt.
+     * Wurde zuvor eine binäre Operationstaste gedrückt und zwei Operanden eingegeben,
+     * wird das Ergebnis dieser Operation berechnet und auf dem Bildschirm angezeigt.
+     * Tritt dabei eine Division durch Null auf, wird "Error" angezeigt.
+     * Wird die Taste "=" anschließend erneut gedrückt (ohne dass neue Ziffern oder Operatoren
+     * eingegeben werden), so wiederholt der Rechner die zuletzt ausgeführte Operation
+     * mit demselben zweiten Operanden und zeigt das neue Ergebnis an.
+     * Falls zuvor eine Prozentrechnung durchgeführt wurde, wird das Ergebnis unter
+     * Berücksichtigung des prozentualen Anteils der vorherigen Zahl berechnet.
+     * @see #pressUnaryOperationKey(String)
      */
     public void pressEqualsKey() {
-        var result = switch(latestOperation) {
-            case "+" -> latestValue + Double.parseDouble(screen);
-            case "-" -> latestValue - Double.parseDouble(screen);
-            case "x" -> latestValue * Double.parseDouble(screen);
-            case "/" -> latestValue / Double.parseDouble(screen);
+        if (latestOperation.isEmpty()) return;
+
+        double currentValue = Double.parseDouble(screen);
+
+        // Wenn das erste Mal "=" gedrückt wird, speichern wir den zweiten Operanden
+        if (lastOperand == 0 && !screen.equals("0")) {
+            lastOperand = currentValue;
+        }
+
+        double result = switch (latestOperation) {
+            case "+" -> latestValue + lastOperand;
+            case "-" -> latestValue - lastOperand;
+            case "x" -> latestValue * lastOperand;
+            case "/" -> lastOperand == 0 ? Double.NaN : latestValue / lastOperand;
+            case "%" -> latestValue + (latestValue * lastOperand / 100); // ✅ NEU: Prozentfall behandeln
             default -> throw new IllegalArgumentException();
         };
-        screen = Double.toString(result);
-        if(screen.equals("Infinity")) screen = "Error";
-        if(screen.endsWith(".0")) screen = screen.substring(0,screen.length()-2);
-        if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
+
+        if (Double.isNaN(result) || Double.isInfinite(result)) {
+            screen = "Error";
+        } else {
+            screen = Double.toString(result);
+            if (screen.endsWith(".0")) screen = screen.substring(0, screen.length() - 2);
+            if (screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
+            latestValue = result; // wichtig: Ergebnis merken
+        }
     }
+
 }
