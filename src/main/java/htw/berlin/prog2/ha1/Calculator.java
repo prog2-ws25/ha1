@@ -77,7 +77,14 @@ public class Calculator {
         var result = switch(operation) {
             case "√" -> Math.sqrt(Double.parseDouble(screen));
             case "%" -> Double.parseDouble(screen) / 100;
-            case "1/x" -> 1 / Double.parseDouble(screen);
+            case "1/x" -> {
+        double x = Double.parseDouble(screen);
+        if (x == 0.0) {
+        screen = "Error";
+        yield Double.NaN;   // nur Platzhalter für switch
+    }
+    yield 1 / x;
+}
             default -> throw new IllegalArgumentException();
         };
         screen = Double.toString(result);
