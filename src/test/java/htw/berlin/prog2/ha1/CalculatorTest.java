@@ -133,7 +133,7 @@ class CalculatorTest {
         calc.pressDigitKey(5);
         calc.pressBinaryOperationKey("-");
 
-        assertEquals(9, calc.readScreen());
+        assertEquals("9", calc.readScreen());
     }
 }
 
