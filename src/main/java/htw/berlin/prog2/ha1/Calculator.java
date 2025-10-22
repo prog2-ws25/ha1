@@ -83,6 +83,9 @@ public class Calculator {
         };
         screen = Double.toString(result);
         if(screen.equals("NaN")) screen = "Error";
+        if (screen.endsWith(".0")) {
+            screen = screen.substring(0, screen.length() - 2);     //habe mit KI gemacht
+        }
         if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
 
     }
