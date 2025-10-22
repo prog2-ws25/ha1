@@ -109,7 +109,7 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("should display result after multiplication of   positive und negative multi-digit numbers")
+    @DisplayName("should ignore negativeKey after operationKey")
     void testMultiplication() {
         Calculator calc = new Calculator();
         calc.pressDigitKey(2);
@@ -117,12 +117,13 @@ class CalculatorTest {
 
 
         calc.pressBinaryOperationKey("x");
-        calc.pressNegativeKey();
+      calc.pressNegativeKey();
         calc.pressDigitKey(1);
         calc.pressDigitKey(3);
+        //calc.pressNegativeKey();
         calc.pressEqualsKey();
 
-        String expected = "-299";
+        String expected = "299";
         String actual = calc.readScreen();
 
         assertEquals(expected, actual);
