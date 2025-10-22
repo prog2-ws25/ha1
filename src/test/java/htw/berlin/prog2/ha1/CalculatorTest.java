@@ -90,5 +90,73 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+    //funktionfähige Tests
+
+    @Test
+    @DisplayName("should now allow multiple operation keys")
+    void testMultipleOpeartions() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(1);
+        calc.pressBinaryOperationKey("-");
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(8);
+        calc.pressEqualsKey();
+
+        String expected = "9";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("should handle subtraction correctly")
+    void testSubtraction() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(0);
+        calc.pressDigitKey(0);
+        calc.pressBinaryOperationKey("-");
+        calc.pressDigitKey(2);
+        calc.pressDigitKey(0);
+        calc.pressDigitKey(0);
+        calc.pressEqualsKey();
+
+        String expected = "-100";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    // fehlerhafte tests
+    @Test
+    @DisplayName("should draw integer square root")
+    void integerSquareRoot() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(2);
+        calc.pressDigitKey(5);
+        calc.pressUnaryOperationKey("√");
+
+        String expected = "5";
+        String actual = calc.readScreen();
+
+        assertEquals(expected,actual);
+    }
+
+    @Test
+    @DisplayName("Zero should return the same signed zero you pass in")
+    void negativeZero() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(0);
+        calc.pressNegativeKey();
+        calc.pressEqualsKey();
+
+        String expected = "-0";
+        String actual = calc.readScreen();
+
+        assertEquals(expected,actual);
+    }
 }
 
