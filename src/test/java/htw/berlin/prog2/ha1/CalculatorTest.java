@@ -1,5 +1,6 @@
 package htw.berlin.prog2.ha1;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -88,7 +89,50 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
+    ///weitere Tests
 
-    //TODO hier weitere Tests erstellen
+    @Test
+    @DisplayName("should display 0 when multiplying a number with 0")
+    void testMultiplyWithZero() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(5);
+        calc.pressBinaryOperationKey("x");
+        calc.pressDigitKey(0);
+
+        String expected = "0";
+        String actual = calc.readScreen();
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("should display the result in integer when drawing the square root of square numbers")
+    void testSquareRootsOfSquareNumbers() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(9);
+        calc.pressUnaryOperationKey("√");
+
+        String expected = "3";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("should display the right result after using Negative Key after an Operator")
+    void testMultiplicationWithNegativeKey() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(4);
+        calc.pressBinaryOperationKey("x");
+        calc.pressNegativeKey();                   //ohne Fix = -4 ; mit Fix= -4 ; OnlineTR= -4
+        calc.pressDigitKey(2);                     //ohne Fix= -42 ; mit Fix= 2  ; OnlineTR= 2
+        calc.pressEqualsKey();                     //ohne Fix= -168; mit Fix= -8 ; OnlineTR= 8 Durch den Fix wird die Variable latestValue aktualisiert (-4)
+
+        String expected = "-8";
+        String actual = calc.readScreen();
+        assertEquals(expected, actual);
+    }
+
+
+
 }
 

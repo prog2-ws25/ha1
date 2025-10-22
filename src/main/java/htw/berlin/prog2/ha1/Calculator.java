@@ -82,6 +82,7 @@ public class Calculator {
         };
         screen = Double.toString(result);
         if(screen.equals("NaN")) screen = "Error";
+        if(screen.endsWith(".0")) screen = screen.substring(0,screen.length()-2);
         if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
 
     }
@@ -100,11 +101,19 @@ public class Calculator {
     /**
      * Empfängt den Befehl der gedrückten Vorzeichenumkehrstaste ("+/-").
      * Zeigt der Bildschirm einen positiven Wert an, so wird ein "-" links angehängt, der Bildschirm
-     * aktualisiert und die Inhalt fortan als negativ interpretiert.
+     * aktualisiert und der Wert wird fortan als negativ interpretiert, auch als Operand in einer Operationen.
      * Zeigt der Bildschirm bereits einen negativen Wert mit führendem Minus an, dann wird dieses
      * entfernt und der Inhalt fortan als positiv interpretiert.
      */
     public void pressNegativeKey() {
+
+        screen = screen.startsWith("-") ? screen.substring(1) : "-" + screen;
+        if (latestOperation.isEmpty() == false) {
+            latestValue = Double.parseDouble(screen);
+        }
+    }
+
+    public void pressNegativeKeyAfterOperator(){
         screen = screen.startsWith("-") ? screen.substring(1) : "-" + screen;
     }
 
