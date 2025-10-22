@@ -123,6 +123,31 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
+    //2.2
+    // zwei weitere Testmethoden
+    @Test
+    @DisplayName("negating zero should show zero, not -0")
+    void testNegateZeroShowsZero() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(0);
+        calc.pressNegativeKey();
+        String expected = "0";
+        String actual = calc.readScreen();
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("result should'nt be double ")
+    void testroot() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(9);
+        calc.pressUnaryOperationKey("√");
+        String expected = "3";
+        String actual = calc.readScreen();
+        assertEquals(expected, actual);
+    }
+
+
     //TODO hier weitere Tests erstellen
 }
 

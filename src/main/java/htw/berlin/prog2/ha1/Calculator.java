@@ -83,6 +83,8 @@ public class Calculator {
         screen = Double.toString(result);
         if(screen.equals("NaN")) screen = "Error";
         if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
+        //erster bugfix
+        if(screen.endsWith(".0")) screen = screen.substring(0,screen.length()-2);
 
     }
 
@@ -105,6 +107,13 @@ public class Calculator {
      * entfernt und der Inhalt fortan als positiv interpretiert.
      */
     public void pressNegativeKey() {
+        //2ter Bugfix
+
+        if ("0".equals(screen) || "0.0".equals(screen)) {
+            return;
+        }
+
+
         screen = screen.startsWith("-") ? screen.substring(1) : "-" + screen;
     }
 
