@@ -105,22 +105,19 @@ class CalculatorTest {
 
         assertEquals(expected, actual);
     }
-
-    // zwei weitere Testmethoden
+    // 2.1
     @Test
-    @DisplayName("should display result after adding two positive multi-digit numbers")
-    void testdoublepositiveAddition() {
+    @DisplayName("should display result after multiplying two positive multi-digit numbers")
+    void testPositiveMultiplication() {
         Calculator calc = new Calculator();
-
         calc.pressDigitKey(2);
         calc.pressDigitKey(0);
-        calc.pressBinaryOperationKey("+");
-        calc.pressBinaryOperationKey("+");
+        calc.pressBinaryOperationKey("x");
         calc.pressDigitKey(2);
         calc.pressDigitKey(0);
         calc.pressEqualsKey();
 
-        String expected = "40";
+        String expected = "400";
         String actual = calc.readScreen();
 
         assertEquals(expected, actual);
