@@ -108,9 +108,9 @@ class xCalculatorTest {
     void testRootOfNumber(){
         Calculator calc = new Calculator();
 
+        calc.pressBinaryOperationKey("√");
         calc.pressDigitKey(2);
         calc.pressDigitKey(5);
-        calc.pressBinaryOperationKey("√");
         calc.pressEqualsKey();
         String expected = "5";
         String actual = calc.readScreen();
