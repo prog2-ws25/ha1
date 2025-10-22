@@ -1,5 +1,8 @@
 package htw.berlin.prog2.ha1;
 
+import java.util.Scanner;
+import javax.swing.*;
+
 /**
  * Eine Klasse, die das Verhalten des Online Taschenrechners imitiert, welcher auf
  * https://www.online-calculator.com/ aufgerufen werden kann (ohne die Memory-Funktionen)
@@ -44,6 +47,7 @@ public class Calculator {
      * Werte sowie der aktuelle Operationsmodus zurückgesetzt, so dass der Rechner wieder
      * im Ursprungszustand ist.
      */
+
     public void pressClearKey() {
         screen = "0";
         latestOperation = "";
@@ -60,6 +64,19 @@ public class Calculator {
      * @param operation "+" für Addition, "-" für Substraktion, "x" für Multiplikation, "/" für Division
      */
     public void pressBinaryOperationKey(String operation)  {
+        if("+-/x".contains(latestOperation)){
+            double screenVal=Double.parseDouble(screen);
+            double erg = switch(latestOperation){
+                case "+" -> latestValue + screenVal;
+                case "-" -> latestValue - screenVal;
+                case "x" -> latestValue * screenVal;
+                case "/" -> latestValue / screenVal;
+                default -> screenVal;
+            };
+            screen = "" + erg;
+        }
+
+
         latestValue = Double.parseDouble(screen);
         latestOperation = operation;
     }
@@ -93,6 +110,7 @@ public class Calculator {
      * Trennzeichen angegeben und daher als Dezimalziffern interpretiert.
      * Beim zweimaligem Drücken, oder wenn bereits ein Trennzeichen angezeigt wird, passiert nichts.
      */
+
     public void pressDotKey() {
         if(!screen.contains(".")) screen = screen + ".";
     }
@@ -118,16 +136,52 @@ public class Calculator {
      * und das Ergebnis direkt angezeigt.
      */
     public void pressEqualsKey() {
-        var result = switch(latestOperation) {
-            case "+" -> latestValue + Double.parseDouble(screen);
-            case "-" -> latestValue - Double.parseDouble(screen);
-            case "x" -> latestValue * Double.parseDouble(screen);
-            case "/" -> latestValue / Double.parseDouble(screen);
-            default -> throw new IllegalArgumentException();
-        };
-        screen = Double.toString(result);
+
+             if ("+-/x".contains(latestOperation)) {
+                 var result = switch (latestOperation) {                                                        
+                     case "+" -> latestValue + Double.parseDouble(screen);
+                     case "-" -> latestValue - Double.parseDouble(screen);
+                     case "x" -> latestValue * Double.parseDouble(screen);
+                     case "/" -> latestValue / Double.parseDouble(screen);
+                     case "" -> Double.parseDouble(screen);
+                     default -> throw new IllegalArgumentException();
+                 };
+                 screen = Double.toString(result);
+             }
+
+
+
+
+
         if(screen.equals("Infinity")) screen = "Error";
         if(screen.endsWith(".0")) screen = screen.substring(0,screen.length()-2);
         if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
+    }
+
+    public static void main (String[] args){
+        Calculator calc = new Calculator();
+
+        Scanner sc = new Scanner(System.in);
+        boolean weiter = true;
+        while(weiter == true){
+
+            String input = sc.next();
+            switch(input){
+                case "0", "1", "2", "3", "4", "5", "6", "7", "8", "9":
+                    calc.pressDigitKey(Integer.parseInt(input));
+                    System.out.println(calc.readScreen());
+                case "+", "-", "/", "x":
+                    if(input=="x")
+                        input="*";
+                    calc.pressBinaryOperationKey(input);
+                    System.out.println(calc.readScreen());
+                case "√", "%", "1/x":
+                    calc.pressUnaryOperationKey(input);
+                    System.out.println(calc.readScreen());
+                case "=": calc.pressEqualsKey();
+                System.out.println(calc.readScreen());
+                default: System.out.println("Ungültige Eingabe");
+            }
+        }
     }
 }
