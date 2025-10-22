@@ -90,5 +90,74 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+
+    @Test
+    @DisplayName("Sollte bei einer negativen Zahl, nach drücken der Vorzeichenumkehrtaste einen positiven Wert zeigen")
+    void testNegativeZahl() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(7);
+        calc.pressNegativeKey();
+        calc.pressNegativeKey();
+
+        String expected = "7";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("als erste Zahl soll -0 eingegeben werden, also Vorzeichenumkehrtaste drücken und es sollte -0 zusehen sein")
+    void testZahl(){
+        Calculator calc = new Calculator();
+
+        calc.pressNegativeKey();
+
+        String expected = "-0";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("nach Inversion von 5 sollte nach Punkteingabe auf der Konsole 0. erscheinen")
+    void testPunkteingabe(){
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5);
+        calc.pressUnaryOperationKey("1/x");
+        calc.pressDotKey();
+
+        String expected = "0.";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+
+    }
+
+    @Test
+    @DisplayName("Zeicheneingabe darf nicht 9 Zeichen überschreiben")
+
+    void testZeicheneingabe(){
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(1);
+
+        String expected = "111111111";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+
+    }
+
 }
 
