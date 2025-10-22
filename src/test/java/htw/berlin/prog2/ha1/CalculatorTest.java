@@ -90,5 +90,68 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+    @Test
+    @DisplayName("should show result after subtrakt two positive multi digit numbers.")
+    void testPositiveSubtraction() {
+        Calculator c = new Calculator();
+        c.pressDigitKey(4);
+        c.pressDigitKey(0);
+        c.pressBinaryOperationKey("-");
+        c.pressDigitKey(1);
+        c.pressDigitKey(0);
+        c.pressEqualsKey();
+
+        String expected = "30";
+        String actual = c.readScreen();
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("should show no digit Number when using Integer.")
+    void testSquareRootWithIntegerResult() {
+        Calculator c = new Calculator();
+        c.pressDigitKey(2);
+        c.pressDigitKey(5);
+        c.pressUnaryOperationKey("√");
+
+        String expected = "5";
+        String actual = c.readScreen();
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("should show no digit Number when using Integer")
+    void testAdditionCompareFloatIntegerResult() {
+        Calculator c = new Calculator();
+        c.pressDigitKey(2);
+        c.pressDigitKey(5);
+        c.pressDotKey();
+        c.pressDigitKey(0);
+        c.pressBinaryOperationKey("+");
+        c.pressDigitKey(5);
+        c.pressEqualsKey();
+        String expected = "30";
+        String actual = c.readScreen();
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("should show max 9 Numbers in a row")
+    void testNumberLength() {
+        Calculator c = new Calculator();
+        c.pressDigitKey(1);
+        c.pressDigitKey(2);
+        c.pressDigitKey(3);
+        c.pressDigitKey(4);
+        c.pressDigitKey(5);
+        c.pressDigitKey(6);
+        c.pressDigitKey(7);
+        c.pressDigitKey(8);
+        c.pressDigitKey(9);
+        c.pressDigitKey(9);
+        String expected = "123456789";
+        String actual = c.readScreen();
+        assertEquals(expected, actual);
+    }
 }
 
