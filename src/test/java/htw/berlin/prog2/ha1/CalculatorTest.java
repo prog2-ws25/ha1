@@ -117,7 +117,7 @@ class CalculatorTest {
 
 
         calc.pressBinaryOperationKey("x");
-      calc.pressNegativeKey();
+        calc.pressNegativeKey();
         calc.pressDigitKey(1);
         calc.pressDigitKey(3);
         //calc.pressNegativeKey();
@@ -130,5 +130,22 @@ class CalculatorTest {
 
     }
 
-}
+    @Test
+    @DisplayName("should display number with data types Integer when drawing the square root of a positive number")
+    void testSquareRootOfPositive() {
+        Calculator calc = new Calculator();
 
+        calc.pressDigitKey(6);
+        calc.pressDigitKey(4);
+
+        calc.pressUnaryOperationKey("√");
+
+        String expected = "8";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+
+
+    }
+
+}
