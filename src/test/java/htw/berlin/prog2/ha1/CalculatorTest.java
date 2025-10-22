@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @DisplayName("Retro calculator")
-class xCalculatorTest {
+class CalculatorTest {
 
     @Test
     @DisplayName("should display result after adding two positive multi-digit numbers")
