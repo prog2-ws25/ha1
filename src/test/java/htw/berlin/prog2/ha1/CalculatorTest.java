@@ -108,7 +108,7 @@ class CalculatorTest {
 
 
     @Test
-    @DisplayName("should display the last value")
+    @DisplayName("should still safe the latest value")
     void testPressClearKeyOnce() {
         Calculator calc = new Calculator();
 
@@ -120,11 +120,20 @@ class CalculatorTest {
         calc.pressDigitKey(3);
         calc.pressClearKey();
 
+        assertEquals(8.0, calc.getLatestValue());
+    }
 
-        double expected = 8.0;
-        double actual = calc.getLatestValue();
+    @Test
+    @DisplayName("should display the current interim result")
+    void testPressBinaryOperationKeyTwice(){
+        Calculator calc = new Calculator();
 
-        assertEquals(expected, actual);
+        calc.pressDigitKey(4);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(5);
+        calc.pressBinaryOperationKey("-");
+
+        assertEquals(9, calc.readScreen());
     }
 }
 
