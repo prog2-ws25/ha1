@@ -104,22 +104,20 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
     @Test
-    @DisplayName("Root of a number")
-    void testRootOfNumber(){
+    @DisplayName("Soll die Wurzel einer Zahl ziehen und wenn das Ergebnis keine Kommazahl besitzt, soll die .0 da weg")
+    void testrootNumber() {
         Calculator calc = new Calculator();
-
-        calc.pressBinaryOperationKey("√");
         calc.pressDigitKey(2);
         calc.pressDigitKey(5);
-        calc.pressEqualsKey();
+        calc.pressUnaryOperationKey("√");
         String expected = "5";
         String actual = calc.readScreen();
-
         assertEquals(expected, actual);
     }
+
     @Test
-    @DisplayName("Using Addition operator before equals")
-    void UsingAdditionOperatorBeforeEquals(){
+    @DisplayName("Using Addition operator before equals should still finish the operation")
+    void UsingOperatorBeforeEquals(){
         Calculator calc = new Calculator();
 
         calc.pressDigitKey(2);
@@ -128,8 +126,7 @@ class CalculatorTest {
         calc.pressDigitKey(2);
         calc.pressDigitKey(5);
         calc.pressBinaryOperationKey("+");
-        calc.pressEqualsKey();
-        String expected = "Syntaxerror";
+        String expected = "50";
         String actual = calc.readScreen();
 
         assertEquals(expected, actual);
