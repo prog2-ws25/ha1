@@ -90,5 +90,55 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+    @Test
+    @DisplayName("should calculate multiplication correctly")
+    void testPositiveMultiplication() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5);
+        calc.pressBinaryOperationKey("x");
+        calc.pressDigitKey(4);
+        calc.pressEqualsKey();
+
+        String expected = "20";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+
+    }
+
+    /**
+     * wenn = gedrückt wird, ohne operator, dann nur Wiedergebung der Digit!
+     */
+
+    @Test
+    public void testEqualsWithoutOperationShouldDoNothing() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey();
+        assertEquals("5", calc.readScreen());
+    }
+
+    /**
+     * kein -0 soll möglich sein
+     */
+
+    @Test
+    @DisplayName("should not display negative zero when pressing +/- on zero")
+    void testNoNegativeZero() {
+        Calculator calc = new Calculator();
+
+        calc.pressNegativeKey();
+
+        String expected = "0";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+
+
+
+
 }
 

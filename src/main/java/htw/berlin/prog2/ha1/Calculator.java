@@ -44,11 +44,14 @@ public class Calculator {
      * Werte sowie der aktuelle Operationsmodus zurückgesetzt, so dass der Rechner wieder
      * im Ursprungszustand ist.
      */
+
     public void pressClearKey() {
         screen = "0";
         latestOperation = "";
         latestValue = 0.0;
     }
+
+
 
     /**
      * Empfängt den Wert einer gedrückten binären Operationstaste, also eine der vier Operationen
@@ -104,9 +107,20 @@ public class Calculator {
      * Zeigt der Bildschirm bereits einen negativen Wert mit führendem Minus an, dann wird dieses
      * entfernt und der Inhalt fortan als positiv interpretiert.
      */
+
+    /**
+     * Jetzt -0 nicht mehr möglich (hilfe von cousin)
+     */
     public void pressNegativeKey() {
+        if (screen.equals("0") || screen.equals("Error")) {
+            return;
+        }
+        /**
+         * Ursprungscode:
+         */
         screen = screen.startsWith("-") ? screen.substring(1) : "-" + screen;
     }
+
 
     /**
      * Empfängt den Befehl der gedrückten "="-Taste.
@@ -117,17 +131,30 @@ public class Calculator {
      * Operation (ggf. inklusive letztem Operand) erneut auf den aktuellen Bildschirminhalt angewandt
      * und das Ergebnis direkt angezeigt.
      */
+
+    /**
+     * wenn kein operator, dann passiert nichts bzw KEIN Illegal Argument
+     */
+
     public void pressEqualsKey() {
-        var result = switch(latestOperation) {
+        if (latestOperation.equals("")) {
+            return;
+        }
+
+        /**
+         * Urspungscode:
+         */
+        var result = switch (latestOperation) {
             case "+" -> latestValue + Double.parseDouble(screen);
             case "-" -> latestValue - Double.parseDouble(screen);
             case "x" -> latestValue * Double.parseDouble(screen);
             case "/" -> latestValue / Double.parseDouble(screen);
             default -> throw new IllegalArgumentException();
         };
+
         screen = Double.toString(result);
-        if(screen.equals("Infinity")) screen = "Error";
-        if(screen.endsWith(".0")) screen = screen.substring(0,screen.length()-2);
-        if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
+        if (screen.equals("Infinity")) screen = "Error";
+        if (screen.endsWith(".0")) screen = screen.substring(0, screen.length() - 2);
+        if (screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
     }
 }
