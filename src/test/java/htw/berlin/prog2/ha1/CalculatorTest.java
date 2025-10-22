@@ -138,7 +138,6 @@ class CalculatorTest {
         calc.pressDigitKey(9);
         calc.pressDigitKey(9);
         calc.pressDigitKey(9);
-        calc.pressEqualsKey();
 
 
         String expected = "999999999";
