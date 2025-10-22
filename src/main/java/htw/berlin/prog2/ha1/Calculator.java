@@ -2,7 +2,7 @@ package htw.berlin.prog2.ha1;
 
 /**
  * Eine Klasse, die das Verhalten des Online Taschenrechners imitiert, welcher auf
- * https://www.online-calculator.com/ aufgerufen werden kann (ohne die Memory-Funktionen)
+ * <a href="https://www.online-calculator.com/">...</a> aufgerufen werden kann (ohne die Memory-Funktionen)
  * und dessen Bildschirm bis zu zehn Ziffern plus einem Dezimaltrennzeichen darstellen kann.
  * Enthält mit Absicht noch diverse Bugs oder unvollständige Funktionen.
  */
@@ -10,9 +10,9 @@ public class Calculator {
 
     private String screen = "0";
 
-    private double latestValue;
+    public double latestValue;
 
-    private String latestOperation = "";
+    public String latestOperation = "";
 
     /**
      * @return den aktuellen Bildschirminhalt als String
@@ -20,6 +20,7 @@ public class Calculator {
     public String readScreen() {
         return screen;
     }
+
 
     /**
      * Empfängt den Wert einer gedrückten Zifferntaste. Da man nur eine Taste auf einmal
@@ -44,10 +45,19 @@ public class Calculator {
      * Werte sowie der aktuelle Operationsmodus zurückgesetzt, so dass der Rechner wieder
      * im Ursprungszustand ist.
      */
+    //Problem: löscht alles, obwohl nur der letzte Wert gelöscht werden soll
+    //beim 1. Drücken nur der Bildschirm gelöschjt
+    //Beim 2. Drücken sowohl Speicher, als auch Operationen gelöscht
     public void pressClearKey() {
-        screen = "0";
-        latestOperation = "";
-        latestValue = 0.0;
+        if(!screen.equals("0")) {
+            // Erstes Drücken: nur Bildschirm löschen
+            screen = "0";
+        } else {
+            //vorher war nur das vorhanden, keine Unterscheidung zws. 1 und 2. drücken
+            screen = "0";
+            latestOperation = "";
+            latestValue = 0.0;
+        }
     }
 
     /**
@@ -80,7 +90,11 @@ public class Calculator {
             case "1/x" -> 1 / Double.parseDouble(screen);
             default -> throw new IllegalArgumentException();
         };
-        screen = Double.toString(result);
+        //sobald keine Nachkommastelle existiert, wird das Erg in einen Int umgewandelt
+        if (result % 1 == 0) {
+            screen = String.valueOf((int) result);
+        } else screen = Double.toString(result);
+
         if(screen.equals("NaN")) screen = "Error";
         if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
 
@@ -115,17 +129,32 @@ public class Calculator {
      * Ergebnis der Operation angezeigt. Falls hierbei eine Division durch Null auftritt, wird "Error" angezeigt.
      * Wird die Taste weitere Male gedrückt (ohne andere Tasten dazwischen), so wird die letzte
      * Operation (ggf. inklusive letztem Operand) erneut auf den aktuellen Bildschirminhalt angewandt
-     * und das Ergebnis direkt angezeigt.
+     * und das Ergebnis direkt angezeigt.vorherige Probleme:
+     * 1:die Methode benutzt nicht das result, welches vorher berechnet wurde
+     * 2:wenn latestOperation leer, dann Ausnahme
+     * 3: keine unären Operationen, wie die Wurzel
      */
     public void pressEqualsKey() {
-        var result = switch(latestOperation) {
+        if(latestOperation.isEmpty()) return;
+        //var in double umgeändert, jetzt kann result berechnet werden
+        double result = switch(latestOperation) {
             case "+" -> latestValue + Double.parseDouble(screen);
             case "-" -> latestValue - Double.parseDouble(screen);
             case "x" -> latestValue * Double.parseDouble(screen);
             case "/" -> latestValue / Double.parseDouble(screen);
-            default -> throw new IllegalArgumentException();
+            default -> Double.parseDouble(screen);
         };
-        screen = Double.toString(result);
+        //wenn der Wert keine Nummer ist, oder unendlich-->Error
+        if(Double.isNaN(result) || Double.isInfinite(result)) {
+            screen = "Error";
+        } else if(result % 1 == 0) {    //wenn keine Nachkommastelle existiert
+            screen = String.valueOf((int) result);
+        } else {    //ansonsten als Double
+            screen = Double.toString(result);
+        }
+
+        latestOperation = ""; // nach "=" zurücksetzen; alte Operationen sollen nicht erneut durchgeführt werden
+
         if(screen.equals("Infinity")) screen = "Error";
         if(screen.endsWith(".0")) screen = screen.substring(0,screen.length()-2);
         if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
