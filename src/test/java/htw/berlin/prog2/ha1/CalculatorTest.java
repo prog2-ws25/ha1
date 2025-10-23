@@ -108,8 +108,45 @@ class CalculatorTest {
         String actual = calc.readScreen();
         
         assertEquals(expected, actual);
-
-
     }
+
+    @Test
+    @DisplayName("should repeat operation after pressing equals-key repeatedly")
+    void testRepeatedEquals(){
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(2);
+        calc.pressEqualsKey();
+        calc.pressEqualsKey();
+
+        String expected = "9";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("clear key shoul only delete latest entry by one-time use")
+    void testClearKeyOneTime(){
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(8);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(2);
+        calc.pressClearKey();
+        calc.pressDigitKey(3);
+        calc.pressEqualsKey();
+
+        String expected = "11";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    
+
+
 }
 
