@@ -14,6 +14,12 @@ public class Calculator {
 
     private String latestOperation = "";
 
+    private double latestOperand;
+
+    private boolean clearPressedOnce = false;
+
+    private boolean equalsPressedOnce = false;
+
     /**
      * @return den aktuellen Bildschirminhalt als String
      */
@@ -34,6 +40,8 @@ public class Calculator {
         if(screen.equals("0") || latestValue == Double.parseDouble(screen)) screen = "";
 
         screen = screen + digit;
+
+        latestOperand = Double.parseDouble(screen);
     }
 
     /**
@@ -45,9 +53,16 @@ public class Calculator {
      * im Ursprungszustand ist.
      */
     public void pressClearKey() {
-        screen = "0";
-        latestOperation = "";
-        latestValue = 0.0;
+        if(!clearPressedOnce){
+            screen = "0";
+            clearPressedOnce = true;
+        }else{
+            screen = "0";
+            latestOperand = 0;
+            latestOperation = "";
+            latestValue = 0.0;
+            clearPressedOnce = false;
+        }  
     }
 
     /**
@@ -74,7 +89,7 @@ public class Calculator {
     public void pressUnaryOperationKey(String operation) {
         latestValue = Double.parseDouble(screen);
         latestOperation = operation;
-        var result = switch(operation) {
+        double result = switch(operation) {
             case "√" -> Math.sqrt(Double.parseDouble(screen));
             case "%" -> Double.parseDouble(screen) / 100;
             case "1/x" -> 1 / Double.parseDouble(screen);
@@ -118,13 +133,29 @@ public class Calculator {
      * und das Ergebnis direkt angezeigt.
      */
     public void pressEqualsKey() {
-        var result = switch(latestOperation) {
-            case "+" -> latestValue + Double.parseDouble(screen);
-            case "-" -> latestValue - Double.parseDouble(screen);
-            case "x" -> latestValue * Double.parseDouble(screen);
-            case "/" -> latestValue / Double.parseDouble(screen);
-            default -> throw new IllegalArgumentException();
-        };
+        if(latestOperation.isEmpty()){return;}
+        double result = 0;
+        if(!equalsPressedOnce){
+                result = switch(latestOperation) {
+                case "+" -> latestValue + Double.parseDouble(screen);
+                case "-" -> latestValue - Double.parseDouble(screen);
+                case "x" -> latestValue * Double.parseDouble(screen);
+                case "/" -> latestValue / Double.parseDouble(screen);
+                default -> throw new IllegalArgumentException();
+            };
+            equalsPressedOnce = true;
+        }else{
+            result = switch(latestOperation) {
+                case "+" -> Double.parseDouble(screen) + latestOperand;
+                case "-" -> Double.parseDouble(screen) - latestOperand;
+                case "x" -> Double.parseDouble(screen) * latestOperand;
+                case "/" -> Double.parseDouble(screen) / latestOperand;
+                default -> throw new IllegalArgumentException();
+            };
+            equalsPressedOnce = false;
+        }
+
+       
         screen = Double.toString(result);
         if(screen.equals("Infinity")) screen = "Error";
         if(screen.endsWith(".0")) screen = screen.substring(0,screen.length()-2);
