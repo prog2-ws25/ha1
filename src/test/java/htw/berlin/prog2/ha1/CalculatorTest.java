@@ -26,6 +26,58 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
+    // Teilaufgabe 1
+    @Test
+    @DisplayName("should display result after multiplying two positive multi-digit numbers")
+    void testPositiveMultiplication() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(2);
+        calc.pressDigitKey(0);
+        calc.pressBinaryOperationKey("x");
+        calc.pressDigitKey(2);
+        calc.pressDigitKey(0);
+        calc.pressEqualsKey();
+
+        String expected = "400";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    // Teilaufgabe 2
+    @Test
+    @DisplayName("latestValue should be unchanged after pressing Clear key once")
+    void testClearKeySinglePress() {
+        Calculator calc = new Calculator();
+
+        calc.setLatestValue(10.0);
+        calc.pressClearKey();
+
+        Double expected = 10.0;
+        Double actual = calc.getLatestValue();
+
+        assertEquals(expected, actual);
+
+        String expectedString = "0";
+        String actualString = calc.readScreen();
+        assertEquals(expectedString, actualString);
+    }
+
+    // Teilaufgabe 2
+    @Test
+    @DisplayName("nothing happens on pressEqualsKey if latestOperation is empty")
+    void testEqualsKeyEmptyLatestOperation() {
+        Calculator calc = new Calculator();
+
+        calc.pressEqualsKey();
+
+        String expected = "0";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
     @Test
     @DisplayName("should display result after getting the square root of two")
     void testSquareRoot() {
