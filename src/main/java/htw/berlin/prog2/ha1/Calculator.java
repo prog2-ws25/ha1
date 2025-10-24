@@ -14,6 +14,22 @@ public class Calculator {
 
     private String latestOperation = "";
 
+    private boolean clearKeyPressedOnce = false;
+
+    /**
+     * @return der letzte gespeicherte Wert als double
+     */
+    public double getLatestValue() {
+        return latestValue;
+    }
+
+    /**
+     * @return die letzte gespeicherte Operation
+     */
+    public String getLatestOperation(){
+        return latestOperation;
+    }
+
     /**
      * @return den aktuellen Bildschirminhalt als String
      */
@@ -46,8 +62,13 @@ public class Calculator {
      */
     public void pressClearKey() {
         screen = "0";
-        latestOperation = "";
-        latestValue = 0.0;
+        if(clearKeyPressedOnce){
+            latestValue = 0.0;
+            latestOperation = "";
+            clearKeyPressedOnce = false;
+        }else {
+            clearKeyPressedOnce = true;
+        }
     }
 
     /**
@@ -118,6 +139,10 @@ public class Calculator {
      * und das Ergebnis direkt angezeigt.
      */
     public void pressEqualsKey() {
+        if (getLatestOperation() == null || getLatestOperation().isEmpty()){
+            return;
+        }
+
         var result = switch(latestOperation) {
             case "+" -> latestValue + Double.parseDouble(screen);
             case "-" -> latestValue - Double.parseDouble(screen);
