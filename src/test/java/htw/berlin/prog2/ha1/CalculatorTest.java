@@ -108,35 +108,37 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("multipleAddition")
+    @DisplayName("beim rechnenart wechsel soll man nicht = zwischendurch benutzten müssen")
     void testMultipleAddition() {
         Calculator calc = new Calculator();
 
-        calc.pressDigitKey(10);
+        calc.pressDigitKey(5);
         calc.pressBinaryOperationKey("+");
-        calc.pressDigitKey(10);
-        calc.pressBinaryOperationKey("+");
-        calc.pressDigitKey(20);
+        calc.pressDigitKey(5);
+        calc.pressBinaryOperationKey("x");
+        calc.pressDigitKey(2);
         calc.pressEqualsKey();
 
-        String expected = "40";
+        String expected = "20";
         String actual = calc.readScreen();
 
         assertEquals(expected, actual);
     }
 
     @Test
-    @DisplayName("multipleEquals")
+    @DisplayName("Prozentrechnung bei Addition sollte ein korrektes Ergebnis liefern")
     void testMultipleEquals() {
         Calculator calc = new Calculator();
 
         calc.pressDigitKey(2);
+        calc.pressDigitKey(0);
         calc.pressBinaryOperationKey("+");
-        calc.pressDigitKey(2);
-        calc.pressEqualsKey();
+        calc.pressDigitKey(5);
+        calc.pressDigitKey(0);
+        calc.pressUnaryOperationKey("%");
         calc.pressEqualsKey();
 
-        String expected = "4";
+        String expected = "30";
         String actual = calc.readScreen();
 
         assertEquals(expected, actual);
