@@ -121,6 +121,7 @@ class CalculatorTest {
         calc.pressClearKey();
 
         assertEquals(8.0, calc.getLatestValue());
+        assertEquals("0", calc.readScreen());
     }
 
     @Test
@@ -133,7 +134,7 @@ class CalculatorTest {
         calc.pressDigitKey(5);
         calc.pressBinaryOperationKey("-");
 
-        assertEquals("9", calc.readScreen());
+        assertEquals("9.0", calc.readScreen());
     }
 
     @Test
