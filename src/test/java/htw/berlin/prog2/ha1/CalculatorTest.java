@@ -87,8 +87,61 @@ class CalculatorTest {
 
         assertEquals(expected, actual);
     }
-
-
     //TODO hier weitere Tests erstellen
+
+    @Test
+    @DisplayName("should change sign to postive when pressing negative key twice")
+    void testChangeOfSign() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(6);
+        calc.pressNegativeKey();
+        calc.pressNegativeKey();
+
+        String expected = "16";
+        String actual = calc.readScreen();
+        assertEquals(expected, actual);
+    }
+    @Test
+    @DisplayName("should do nothing when equals key is pressed without prior operation")
+    void testEqualsKeyWithoutOperation() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(4);
+        calc.pressDigitKey(9);
+        calc.pressEqualsKey();
+
+        String expected = "149";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+    @Test
+    @DisplayName("should only clear screen on first press and reset memory on second press")
+    void testDoubleClearResetCalculator() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(4);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(2);
+        calc.pressDigitKey(3);
+        calc.pressEqualsKey();
+
+        calc.pressClearKey();
+        assertEquals(27, calc.getLatestValue());
+        assertEquals("+", calc.getLatestOperation());
+
+        calc.pressClearKey();
+        String expected = "0";
+        String actual = calc.readScreen();
+        assertEquals(0, calc.getLatestValue());
+        assertEquals("", calc.getLatestOperation());
+        assertEquals(expected, actual);
+
+    }
+
+
 }
 
