@@ -14,6 +14,8 @@ public class Calculator {
 
     private String latestOperation = "";
 
+    private boolean clickedTwice;
+
     /**
      * @return den aktuellen Bildschirminhalt als String
      */
@@ -45,9 +47,14 @@ public class Calculator {
      * im Ursprungszustand ist.
      */
     public void pressClearKey() {
-        screen = "0";
-        latestOperation = "";
-        latestValue = 0.0;
+        if (clickedTwice) {
+            latestOperation = "";
+            latestValue = 0.0;
+
+        } else {
+            screen = "0";
+            clickedTwice = true;
+        }
     }
 
     /**
@@ -108,6 +115,14 @@ public class Calculator {
         screen = screen.startsWith("-") ? screen.substring(1) : "-" + screen;
     }
 
+    public double getLatestValue() {
+        return latestValue;
+    }
+
+    public String getLatestOperation() {
+        return latestOperation;
+    }
+
     /**
      * Empfängt den Befehl der gedrückten "="-Taste.
      * Wurde zuvor keine Operationstaste gedrückt, passiert nichts.
@@ -126,6 +141,7 @@ public class Calculator {
             default -> throw new IllegalArgumentException();
         };
         screen = Double.toString(result);
+        latestValue = result;
         if(screen.equals("Infinity")) screen = "Error";
         if(screen.endsWith(".0")) screen = screen.substring(0,screen.length()-2);
         if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
