@@ -90,5 +90,55 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+    @Test
+    @DisplayName("should display 0 after hitting the clear button")
+    void testPressClearKeyOnce() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(7);
+        calc.pressClearKey();
+        String expected = "0";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("should reset the calculator and delete saved numbers and operators")
+    void testPressClearKeyTwice() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(1);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(7);
+        calc.pressEqualsKey();
+        calc.pressClearKey();
+
+        assertEquals(8, calc.getLatestValue());
+        assertEquals("+", calc.getLatestOperation());
+
+        calc.pressClearKey();
+        assertEquals(0, calc.getLatestValue());
+        assertEquals("", calc.getLatestOperation());
+        String expected = "0";
+        String actual = calc.readScreen();
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("should reset the calculator and delete saved numbers and operators")
+    void testResultAsLatestValue() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(7);
+        calc.pressBinaryOperationKey("-");
+        assertEquals(7, calc.getLatestValue());
+        calc.pressDigitKey(5);
+        calc.pressEqualsKey();
+        assertEquals(2, calc.getLatestValue());
+    }
+    /**
+     * Denkanstöße wurden in der Übung mitgeteilt.
+     */
 }
 
