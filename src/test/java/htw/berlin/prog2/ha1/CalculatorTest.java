@@ -137,6 +137,8 @@ class CalculatorTest {
         calc.pressEqualsKey();
         assertEquals(2, calc.getLatestValue());
     }
-
+    /**
+     * Denkanstöße wurden in der Übung mitgeteilt.
+     */
 }
 
