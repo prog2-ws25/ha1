@@ -135,9 +135,21 @@ class CalculatorTest {
 
         assertEquals("9", calc.readScreen());
     }
+
+    @Test
+    @DisplayName("Should do nothing when equals is pressed without prior operation")
+    void testEqualsWithoutOperationDoesNothing(){
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(2);
+        calc.pressDigitKey(4);
+        calc.pressEqualsKey();
+
+        assertEquals("24", calc.readScreen());
+    }
 }
 
 
-    //TODO hier weitere Tests erstellen
+
 
 
