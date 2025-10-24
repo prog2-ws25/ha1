@@ -90,5 +90,51 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+    @Test
+    @DisplayName("CE nach einem Ergebnis setzt die Anzeige auf 0")
+    void testClearAfterResultsShowsZero() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(8);
+        calc.pressBinaryOperationKey("-");
+        calc.pressDigitKey(3);
+        calc.pressEqualsKey();
+
+        assertEquals("5", calc.readScreen(), "Vorbedingung: Ergebnis sollte 5 sein");
+
+        calc.pressClearKey();
+
+        assertEquals("0", calc.readScreen(), "CE clicked soll die Anzeige auf 0 setzen");
+    }
+    @Test
+    @DisplayName("should show Error when dividing a negative number by zero")
+    void shouldShowErrorOnNegativeDivideByZero() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5);
+        calc.pressBinaryOperationKey("-");
+        calc.pressDigitKey(7);
+        calc.pressEqualsKey();
+        calc.pressBinaryOperationKey("/");
+        calc.pressDigitKey(0);
+        calc.pressEqualsKey();
+
+        assertEquals("Error", calc.readScreen());
+    }
+    @Test
+    @DisplayName("after Error, entering a digit starts a new number")
+    void digitAfterErrorStartsNewEntry() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(1);
+        calc.pressBinaryOperationKey("/");
+        calc.pressDigitKey(0);
+        calc.pressEqualsKey();
+        assertEquals("Error", calc.readScreen());
+
+        calc.pressDigitKey(3);
+        assertEquals("3", calc.readScreen());
+    }
+
 }
 
