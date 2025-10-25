@@ -29,13 +29,13 @@ public class Calculator {
      * @param digit Die Ziffer, deren Taste gedrückt wurde
      */
     public void pressDigitKey(int digit) {
-        if(digit > 9 || digit < 0) throw new IllegalArgumentException();
+            if(digit > 9 || digit < 0) throw new IllegalArgumentException();
 
-        if(screen.equals("0") || latestValue == Double.parseDouble(screen)) screen = "";
-        {
-            screen = screen + digit;
+            if(screen.equals("0") || latestValue == Double.parseDouble(screen)) screen = "";
+            if (screen.length() < 9) {
+                screen = screen + digit;
+            }
 
-        }
     }
 
     /**
@@ -64,7 +64,11 @@ public class Calculator {
     public void pressBinaryOperationKey(String operation)  {
         latestValue = Double.parseDouble(screen);
         latestOperation = operation;
+
     }
+
+
+  
 
     /**
      * Empfängt den Wert einer gedrückten unären Operationstaste, also eine der drei Operationen
@@ -83,9 +87,8 @@ public class Calculator {
             default -> throw new IllegalArgumentException();
         };
         screen = Double.toString(result);
-        if(screen.equals("NaN")) screen = "Error";
-        if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
-
+        if(screen.equals("NaN")  || screen.equals("Infinity") )  screen = "Error";
+        if(screen.contains(".")  && screen.length() > 11) screen = screen.substring(0, 10);;
     }
 
     /**
