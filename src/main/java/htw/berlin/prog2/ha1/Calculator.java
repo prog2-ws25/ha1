@@ -5,6 +5,8 @@ package htw.berlin.prog2.ha1;
  * https://www.online-calculator.com/ aufgerufen werden kann (ohne die Memory-Funktionen)
  * und dessen Bildschirm bis zu zehn Ziffern plus einem Dezimaltrennzeichen darstellen kann.
  * Enthält mit Absicht noch diverse Bugs oder unvollständige Funktionen.
+ * #Hinzugefügt wurde die Variable clearButtenCE, um das Verhalten des c/CE knopfes des Taschenrechners zu imitieren.
+ * Durch diese wird ermöglicht genauer zu bestimmen was gelöscht werden soll.
  */
 public class Calculator {
 
@@ -13,6 +15,8 @@ public class Calculator {
     private double latestValue;
 
     private String latestOperation = "";
+
+    private boolean clearButtenCE = false;
 
     /**
      * @return den aktuellen Bildschirminhalt als String
@@ -27,13 +31,23 @@ public class Calculator {
      * Führt in jedem Fall dazu, dass die gerade gedrückte Ziffer auf dem Bildschirm angezeigt
      * oder rechts an die zuvor gedrückte Ziffer angehängt angezeigt wird.
      * @param digit Die Ziffer, deren Taste gedrückt wurde
+     * Nach einem inversiv werden automatisch alle werte gelöscht, die vorher gespeichert wurden.
      */
     public void pressDigitKey(int digit) {
         if(digit > 9 || digit < 0) throw new IllegalArgumentException();
 
+        if (latestOperation.equals("1/x")) {
+
+            screen = "0";
+            latestValue = 0.0;
+            latestOperation = "";
+        }
+
         if(screen.equals("0") || latestValue == Double.parseDouble(screen)) screen = "";
 
         screen = screen + digit;
+
+        clearButtenCE = false;
     }
 
     /**
@@ -43,11 +57,26 @@ public class Calculator {
      * Wird daraufhin noch einmal die Taste gedrückt, dann werden auch zwischengespeicherte
      * Werte sowie der aktuelle Operationsmodus zurückgesetzt, so dass der Rechner wieder
      * im Ursprungszustand ist.
+     * #Hinzugefügt wurde eine if Anweisung, um zwischen dem c und dem ce knopf zu unterscheiden dar der
+     * c knopf nur den aktuell auf dem bildschirm angezeikten wert löscht und der ce knopf auch die gespeicherten anweisungen
+     * und werte löscht.
      */
     public void pressClearKey() {
-        screen = "0";
-        latestOperation = "";
-        latestValue = 0.0;
+       // screen = "0";
+       // latestOperation = "";
+       // latestValue = 0.0;
+        if(!clearButtenCE) {
+            screen = "0";
+            clearButtenCE = true;
+        }
+            else {
+            screen = "0";
+            latestOperation = "";
+            latestValue = 0.0;
+
+            }
+
+
     }
 
     /**
@@ -92,9 +121,20 @@ public class Calculator {
      * Seite hinzu und aktualisiert den Bildschirm. Daraufhin eingegebene Zahlen werden rechts vom
      * Trennzeichen angegeben und daher als Dezimalziffern interpretiert.
      * Beim zweimaligem Drücken, oder wenn bereits ein Trennzeichen angezeigt wird, passiert nichts.
+     * #Hinzugefügt wurde eine zurücksetzung der gespeicherten werte nach dem ausrechnen einer (1/x) rechnung
+     * sollte ein . verwendet werden auf das ergebnis.
      */
     public void pressDotKey() {
+        if (latestOperation.equals("1/x")) {
+
+            screen = "0";
+            latestValue = 0.0;
+            latestOperation = "";
+        }
+
         if(!screen.contains(".")) screen = screen + ".";
+
+
     }
 
     /**
