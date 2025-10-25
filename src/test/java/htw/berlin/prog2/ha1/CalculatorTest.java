@@ -88,7 +88,58 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
-
     //TODO hier weitere Tests erstellen
-}
+    @Test
+    @DisplayName("should display result after multiplying 2 numbers")
+    void testMultiplying() {
+        Calculator calc = new Calculator();
 
+        calc.pressDigitKey(2);
+        calc.pressBinaryOperationKey("x");
+        calc.pressDigitKey(2);
+        calc.pressEqualsKey();
+
+        String expected = "4";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("should display result after getting the square root of twenty five")
+    void squareRoot25() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(2);
+        calc.pressDigitKey(5);
+        calc.pressUnaryOperationKey("√");
+
+        String expected = "5";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("if you press the equals button again on the calculator after getting a result, the same result is displayed again, and nothing new is added to it.")
+    void pessingEqualsKeyAgain() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(2);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(2);
+        calc.pressEqualsKey();
+
+        String expectedFirst = "4";
+        String actualFirst = calc.readScreen();
+        assertEquals(expectedFirst, actualFirst);
+
+        calc.pressEqualsKey();
+
+        String expectedSecond = "4";
+        String actualSecond = calc.readScreen();
+
+        assertEquals(expectedSecond, actualSecond);
+    }
+
+}
