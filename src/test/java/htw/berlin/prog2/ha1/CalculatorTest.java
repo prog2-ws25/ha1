@@ -130,7 +130,7 @@ class CalculatorTest {
     void testMultipleEquals() {
         Calculator calc = new Calculator();
 
-        calc.pressDigitKey(2);
+        calc.pressDigitKey(1);
         calc.pressDigitKey(0);
         calc.pressBinaryOperationKey("+");
         calc.pressDigitKey(5);
@@ -138,7 +138,7 @@ class CalculatorTest {
         calc.pressUnaryOperationKey("%");
         calc.pressEqualsKey();
 
-        String expected = "30";
+        String expected = "15";
         String actual = calc.readScreen();
 
         assertEquals(expected, actual);
