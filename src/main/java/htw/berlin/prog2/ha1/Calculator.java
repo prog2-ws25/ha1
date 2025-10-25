@@ -59,8 +59,23 @@ public class Calculator {
      * auf dem Bildschirm angezeigt. Falls hierbei eine Division durch Null auftritt, wird "Error" angezeigt.
      * @param operation "+" für Addition, "-" für Substraktion, "x" für Multiplikation, "/" für Division
      */
-    public void pressBinaryOperationKey(String operation)  {
-        latestValue = Double.parseDouble(screen);
+    public void pressBinaryOperationKey(String operation) {
+        double currentValue = Double.parseDouble(screen);
+
+        // schaut nach ob es eine Operation gab oder ein = zeichen
+        if (!latestOperation.isEmpty() && !"=".equals(latestOperation)) {
+            currentValue = switch (latestOperation) {
+                case "+" -> latestValue + currentValue;
+                case "-" -> latestValue - currentValue;
+                case "x" -> latestValue * currentValue;
+                case "/" -> currentValue == 0 ? Double.POSITIVE_INFINITY : latestValue / currentValue;
+                default -> currentValue;
+            };
+            screen = Double.toString(currentValue);
+            if (screen.endsWith(".0")) screen = screen.substring(0, screen.length() - 2);
+        }
+
+        latestValue = currentValue;
         latestOperation = operation;
     }
 
@@ -72,12 +87,23 @@ public class Calculator {
      * @param operation "√" für Quadratwurzel, "%" für Prozent, "1/x" für Inversion
      */
     public void pressUnaryOperationKey(String operation) {
-        latestValue = Double.parseDouble(screen);
-        latestOperation = operation;
+        double current = Double.parseDouble(screen);
+
         var result = switch(operation) {
             case "√" -> Math.sqrt(Double.parseDouble(screen));
-            case "%" -> Double.parseDouble(screen) / 100;
-            case "1/x" -> 1 / Double.parseDouble(screen);
+            // schaut nach ob es eine operation davor gab, falls ja wird die zahl vor der operation mal die prozentzahl nach der operation gerechnet
+            case "%" -> {
+                double percentResult;
+                if (latestOperation.equals("+") || latestOperation.equals("-") ||
+                        latestOperation.equals("x") || latestOperation.equals("/")) {
+                    percentResult = latestValue * (current / 100);
+                } else {
+                    percentResult = current / 100;
+                }
+                yield percentResult;
+            }
+
+            case "1/x" -> 1 / current;
             default -> throw new IllegalArgumentException();
         };
         screen = Double.toString(result);
