@@ -88,6 +88,41 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
+    void multiDigitNumber() {
+        Calculator c = new Calculator();
+        c.pressDigitKey(1);
+        c.pressDigitKey(2);
+        assertEquals("12", c.readScreen());
+    }
+
+    @Test
+    void doubleEqualsAddsAgain() { // = sorgt für erneutes Addieren
+        Calculator c = new Calculator();
+        c.pressDigitKey(2);
+        c.pressBinaryOperationKey("+");
+        c.pressDigitKey(3);
+        c.pressEqualsKey();
+        assertEquals("8", c.readScreen());
+    }
+
+    @Test
+    void singleClearOnlyResetsEntry() { // C nur Eingabe zurücksetzen
+        Calculator c = new Calculator();
+        c.pressDigitKey(2);
+        c.pressBinaryOperationKey("+");
+        c.pressDigitKey(3);
+
+        c.pressClearKey();
+        assertEquals("0", c.readScreen());
+
+        c.pressDigitKey(4);
+        c.pressEqualsKey();
+        assertEquals("6", c.readScreen());
+    }
+
+
+
+
 
     //TODO hier weitere Tests erstellen
 }
