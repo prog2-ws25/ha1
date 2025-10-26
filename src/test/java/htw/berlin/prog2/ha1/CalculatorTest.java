@@ -112,21 +112,6 @@ class CalculatorTest {
 
     //Teilaufgabe 2
     @Test
-    @DisplayName("should not crash when equals is pressed without second operand")
-    void testEqualsWithoutSecondOperandFails() {
-        Calculator calc = new Calculator();
-
-        calc.pressDigitKey(4);
-        calc.pressBinaryOperationKey("+");
-        calc.pressEqualsKey(); // kein zweiter Operand
-
-        String expected = "Error";
-        String actual = calc.readScreen();
-
-        assertEquals(expected, actual); // schlägt fehl, wenn NullPointer oder falsches Ergebnis
-    }
-
-    @Test
     @DisplayName("should display error when inverting zero")
     void testInversionOfZeroFails() {
         Calculator calc = new Calculator();
@@ -137,6 +122,25 @@ class CalculatorTest {
         String expected = "Error"; // mathematisch: 1/0 ist nicht definiert
         String actual = calc.readScreen();
 
-        assertEquals(expected, actual); // schlägt fehl, weil "Infinity" angezeigt wird
+        assertEquals(expected, actual); // schlägt fehl, wenn "Infinity" angezeigt wird
+    }
+
+    @Test
+    @DisplayName("should reset calculator completely after double clear")
+    void testDoubleClearFails() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(7);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(3);
+        calc.pressClearKey(); // nur Bildschirm löschen
+        calc.pressClearKey(); // alles löschen
+
+        calc.pressEqualsKey(); // sollte nichts tun
+
+        String expected = "0";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual); // schlägt fehl wenn "=" noch rechnet
     }
 }
