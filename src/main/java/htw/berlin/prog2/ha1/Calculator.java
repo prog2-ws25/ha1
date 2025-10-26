@@ -33,7 +33,9 @@ public class Calculator {
 
         if(screen.equals("0") || latestValue == Double.parseDouble(screen)) screen = "";
 
+        if(screen.length() < 10){
         screen = screen + digit;
+        }
     }
 
     /**
@@ -45,9 +47,8 @@ public class Calculator {
      * im Ursprungszustand ist.
      */
     public void pressClearKey() {
+
         screen = "0";
-        latestOperation = "";
-        latestValue = 0.0;
     }
 
     /**
