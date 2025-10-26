@@ -90,5 +90,62 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
-}
+/*
+Teilaufgabe 1
+ */
+    @Test
+    @DisplayName("should correctly calculate the percentage of number")
+    void testPercentagePositive() {
+        Calculator calc = new Calculator();
 
+        calc.pressDigitKey(3);
+        calc.pressDigitKey(0);
+        calc.pressUnaryOperationKey("%");
+
+
+        String expected = "0.3";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+
+    /*
+    Teilaufgabe 2
+     */
+    @Test
+    @DisplayName("should not display -0 when toggling sign on zero")
+    void testNegativeKeyOnZero() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(0);
+        calc.pressNegativeKey();
+
+        String expected = "0";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+
+    @Test
+    @DisplayName("should calculate 4 / 10 * 2 = 0.8")
+    void testDivideAndMultiply () {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(4);
+        calc.pressBinaryOperationKey("/");
+        calc.pressDigitKey(1);
+        calc.pressDigitKey(0);
+
+        calc.pressBinaryOperationKey("x");
+        calc.pressDigitKey(2);
+        calc.pressEqualsKey();
+
+
+        String expected = "0.8";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+}
