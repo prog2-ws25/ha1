@@ -44,10 +44,22 @@ public class Calculator {
      * Werte sowie der aktuelle Operationsmodus zurückgesetzt, so dass der Rechner wieder
      * im Ursprungszustand ist.
      */
-    public void pressClearKey() {
+    
+     /**public void pressClearKey() {
         screen = "0";
         latestOperation = "";
         latestValue = 0.0;
+    }*/
+
+    // fixed pressClearKey Methode (Teilaufgabe 2 roter Test 1 fixed)
+    public void pressClearKey() {
+    if (screen.equals("0")) {
+        // Zweites Drücken -> alles zurücksetzen
+        latestOperation = "";
+        latestValue = 0.0;
+    }
+    // Erstes Drücken -> nur Bildschirm zurücksetzen 
+    screen = "0";
     }
 
     /**
@@ -77,13 +89,24 @@ public class Calculator {
         var result = switch(operation) {
             case "√" -> Math.sqrt(Double.parseDouble(screen));
             case "%" -> Double.parseDouble(screen) / 100;
-            case "1/x" -> 1 / Double.parseDouble(screen);
+            //case "1/x" -> 1 / Double.parseDouble(screen);
+            case "1/x" -> {
+                double number = Double.parseDouble(screen);
+                if (number == 0) {
+                    screen = "Error"; // Bugfix: Division durch 0
+                    yield Double.NaN;  // Dummy-Wert, wird nicht verwendet
+                } else {
+                    yield 1 / number;
+                }
+            }
             default -> throw new IllegalArgumentException();
         };
+
+        if (!screen.equals("Error")) {      // <- Diese Zeile prüfen
         screen = Double.toString(result);
         if(screen.equals("NaN")) screen = "Error";
         if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
-
+        }
     }
 
     /**
