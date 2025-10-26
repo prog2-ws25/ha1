@@ -87,7 +87,7 @@ class CalculatorTest {
 
         assertEquals(expected, actual);
     }
-
+    @Test
     void multiDigitNumber() {
         Calculator c = new Calculator();
         c.pressDigitKey(1);
@@ -96,14 +96,16 @@ class CalculatorTest {
     }
 
     @Test
-    void doubleEqualsAddsAgain() { // = sorgt für erneutes Addieren
+    void doubleEqualsAddsAgain() {
         Calculator c = new Calculator();
         c.pressDigitKey(2);
         c.pressBinaryOperationKey("+");
         c.pressDigitKey(3);
-        c.pressEqualsKey();
+        c.pressEqualsKey();   // 2 + 3 = 5
+        c.pressEqualsKey();   // wieder +3 => 8
         assertEquals("8", c.readScreen());
     }
+
 
     @Test
     void singleClearOnlyResetsEntry() { // C nur Eingabe zurücksetzen
