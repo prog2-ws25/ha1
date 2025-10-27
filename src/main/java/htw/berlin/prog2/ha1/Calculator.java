@@ -14,6 +14,9 @@ public class Calculator {
 
     private String latestOperation = "";
 
+    private Double repeatOperand = null; // rechten Operand für wiederholtes "=" merken
+
+
     /**
      * @return den aktuellen Bildschirminhalt als String
      */
@@ -62,6 +65,8 @@ public class Calculator {
     public void pressBinaryOperationKey(String operation)  {
         latestValue = Double.parseDouble(screen);
         latestOperation = operation;
+        repeatOperand = null; // neue Operation -> Wiederholung zurücksetzen
+
     }
 
     /**
@@ -127,16 +132,39 @@ public class Calculator {
      * und das Ergebnis direkt angezeigt.
      */
     public void pressEqualsKey() {
-        var result = switch(latestOperation) {
-            case "+" -> latestValue + Double.parseDouble(screen);
-            case "-" -> latestValue - Double.parseDouble(screen);
-            case "x" -> latestValue * Double.parseDouble(screen);
-            case "/" -> latestValue / Double.parseDouble(screen);
-            default -> throw new IllegalArgumentException();
-        };
-        screen = Double.toString(result);
-        if(screen.equals("Infinity")) screen = "Error";
-        if(screen.endsWith(".0")) screen = screen.substring(0,screen.length()-2);
-        if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
+    // Ohne gesetzte Operation: nichts tun
+    if (latestOperation == null || latestOperation.isEmpty()) return;
+
+    double current = Double.parseDouble(screen);
+    // Beim ersten "=" nehmen wir current als RHS, danach den gemerkten RHS weiterverwenden
+    double rhs = (repeatOperand == null) ? current : repeatOperand;
+
+    double result = switch (latestOperation) {
+        case "+" -> latestValue + rhs;
+        case "-" -> latestValue - rhs;
+        case "x" -> latestValue * rhs;
+        case "/" -> latestValue / rhs;
+        default  -> throw new IllegalArgumentException();
+    };
+
+    // Fehlerfälle: z.B. Division durch 0
+    screen = Double.toString(result);
+    if (screen.equals("Infinity") || screen.equals("-Infinity")) {
+        screen = "Error";
+        return;
     }
+
+    // hübsch formatieren / begrenzen
+    if (screen.endsWith(".0")) {
+        screen = screen.substring(0, screen.length() - 2);
+    }
+    if (screen.contains(".") && screen.length() > 11) {
+        screen = screen.substring(0, 10);
+    }
+
+    // Für weiteres "=" vorbereiten:
+    repeatOperand = rhs;   // rechten Operand merken
+    latestValue   = result; // Ergebnis wird zum neuen linken Operand
+}
+
 }
