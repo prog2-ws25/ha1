@@ -90,5 +90,15 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+    @Test
+@DisplayName("50 % ergibt 0.5")
+void percent_turnsFiftyIntoZeroPointFive() {
+    Calculator calc = new Calculator();
+    calc.pressDigitKey(5);
+    calc.pressDigitKey(0);
+    calc.pressUnaryOperationKey("%");
+    assertEquals("0.5", calc.readScreen());
+}
+
 }
 
