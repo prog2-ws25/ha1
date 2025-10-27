@@ -90,5 +90,36 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
+    @Test
+@DisplayName("50 % ergibt 0.5")
+void percent_turnsFiftyIntoZeroPointFive() {
+    Calculator calc = new Calculator();
+    calc.pressDigitKey(5);
+    calc.pressDigitKey(0);
+    calc.pressUnaryOperationKey("%");
+    assertEquals("0.5", calc.readScreen());
+}
+
+    @Test
+@DisplayName("1/x bei 0: zeigt Error")
+void inverseOfZero_showsError() {
+    Calculator calc = new Calculator();
+    calc.pressDigitKey(0);
+    calc.pressUnaryOperationKey("1/x");
+    assertEquals("Error", calc.readScreen());
+
+}
+@Test
+@DisplayName("3 + 2 == wiederholt den zweiten Operanden (sollte 7 ergeben)")
+void repeatedEquals_repeatsSecondOperand() {
+    Calculator calc = new Calculator();
+    calc.pressDigitKey(3);
+    calc.pressBinaryOperationKey("+");
+    calc.pressDigitKey(2);
+    calc.pressEqualsKey();  // 5
+    calc.pressEqualsKey();  // erwartet 7 (5 + 2)
+    assertEquals("7", calc.readScreen());
+}
+
 }
 
