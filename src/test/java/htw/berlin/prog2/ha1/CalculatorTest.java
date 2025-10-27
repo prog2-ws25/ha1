@@ -109,6 +109,17 @@ void inverseOfZero_showsError() {
     assertEquals("Error", calc.readScreen());
 
 }
+@Test
+@DisplayName("3 + 2 == wiederholt den zweiten Operanden (sollte 7 ergeben)")
+void repeatedEquals_repeatsSecondOperand() {
+    Calculator calc = new Calculator();
+    calc.pressDigitKey(3);
+    calc.pressBinaryOperationKey("+");
+    calc.pressDigitKey(2);
+    calc.pressEqualsKey();  // 5
+    calc.pressEqualsKey();  // erwartet 7 (5 + 2)
+    assertEquals("7", calc.readScreen());
+}
 
 }
 
