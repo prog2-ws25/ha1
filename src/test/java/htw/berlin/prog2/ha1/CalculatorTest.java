@@ -98,6 +98,7 @@ void percent_turnsFiftyIntoZeroPointFive() {
     calc.pressDigitKey(0);
     calc.pressUnaryOperationKey("%");
     assertEquals("0.5", calc.readScreen());
+}
 
     @Test
 @DisplayName("1/x bei 0: zeigt Error")
