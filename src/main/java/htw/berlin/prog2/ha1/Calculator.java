@@ -14,6 +14,10 @@ public class Calculator {
 
     private String latestOperation = "";
 
+    private boolean operatorJustPressed = false; 
+    
+    private boolean clearPressedOnce = false;  
+
     /**
      * @return den aktuellen Bildschirminhalt als String
      */
@@ -28,13 +32,27 @@ public class Calculator {
      * oder rechts an die zuvor gedrückte Ziffer angehängt angezeigt wird.
      * @param digit Die Ziffer, deren Taste gedrückt wurde
      */
-    public void pressDigitKey(int digit) {
-        if(digit > 9 || digit < 0) throw new IllegalArgumentException();
+    
+   public void pressDigitKey(int digit) {
+    if (digit > 9 || digit < 0) throw new IllegalArgumentException();
 
-        if(screen.equals("0") || latestValue == Double.parseDouble(screen)) screen = "";
-
-        screen = screen + digit;
+    // Wenn gerade ein Operator gedrückt wurde, neue Zahl beginnen
+    if (operatorJustPressed) {
+        screen = "";
+        operatorJustPressed = false;
     }
+
+    // Wenn auf dem Bildschirm "0" steht, überschreiben
+    if (screen.equals("0")) {
+        screen = "";
+    }
+
+    clearPressedOnce = false;
+
+    // Jetzt Zahl anhängen
+    screen = screen + digit;
+}
+
 
     /**
      * Empfängt den Befehl der C- bzw. CE-Taste (Clear bzw. Clear Entry).
@@ -45,11 +63,26 @@ public class Calculator {
      * im Ursprungszustand ist.
      */
     public void pressClearKey() {
+    if (!clearPressedOnce) {
+        // einmaliges Drücken: nur Bildschirm löschen, intern gespeicherte Werte behalten
+        screen = "0";
+        clearPressedOnce = true;
+        // Operation / latestValue bleiben unverändert
+    } else {
+        // zweimaliges Drücken: alles zurücksetzen (Urzustand)
         screen = "0";
         latestOperation = "";
         latestValue = 0.0;
+        clearPressedOnce = false;
+        operatorJustPressed = false;
     }
+    
+    operatorJustPressed = false;
 
+}
+
+// Unterschied nr.1: nach der Eingabe eines zweiten Werts, kommt beim online Calculator nicht direkt das zwischenergebnis. Es wird nur der zweite eingegebene Operant angezeigt. Es wird auf das '=' gewartet.
+// Unterschied nr.2: wird ein Operant ausgewählt, so sieht man beim online Calculator farblich markiert die letzte Operanten Auswahl. 
     /**
      * Empfängt den Wert einer gedrückten binären Operationstaste, also eine der vier Operationen
      * Addition, Substraktion, Division, oder Multiplikation, welche zwei Operanden benötigen.
@@ -59,10 +92,24 @@ public class Calculator {
      * auf dem Bildschirm angezeigt. Falls hierbei eine Division durch Null auftritt, wird "Error" angezeigt.
      * @param operation "+" für Addition, "-" für Substraktion, "x" für Multiplikation, "/" für Division
      */
-    public void pressBinaryOperationKey(String operation)  {
+
+public void pressBinaryOperationKey(String operation)  {
+    // Nur beim ersten Drücken eines Operators den aktuellen Bildschirmwert speichern
+    if (!operatorJustPressed) {
         latestValue = Double.parseDouble(screen);
-        latestOperation = operation;
     }
+
+    // Gewählte Operation speichern
+    latestOperation = operation;
+
+    // Merken, dass gerade ein Operator gedrückt wurde (damit beim nächsten Digit der Screen geleert wird)
+    operatorJustPressed = true;
+
+    // Clear-Status zurücksetzen
+    clearPressedOnce = false;
+}
+
+
 
     /**
      * Empfängt den Wert einer gedrückten unären Operationstaste, also eine der drei Operationen
@@ -118,6 +165,17 @@ public class Calculator {
      * und das Ergebnis direkt angezeigt.
      */
     public void pressEqualsKey() {
+
+        if (latestOperation == null || latestOperation.isEmpty()) {
+            return; // keine Operation -> nichts tun
+        }
+
+        // Wenn unmittelbar vorher ein Operator gedrückt wurde und noch keine neue Ziffer eingegeben wurde,
+        // dann fehlt der zweite Operand — nichts tun.
+            if (operatorJustPressed) {
+            return;
+        }
+
         var result = switch(latestOperation) {
             case "+" -> latestValue + Double.parseDouble(screen);
             case "-" -> latestValue - Double.parseDouble(screen);
