@@ -89,6 +89,78 @@ class CalculatorTest {
     }
 
 
-    //TODO hier weitere Tests erstellen
-}
+    @Test
+    @DisplayName("clear key sets screen to 0")
+    void testClearSetsScreenToZero() {
+        Calculator calc = new Calculator();
 
+        calc.pressDigitKey(9);
+        calc.pressDigitKey(8);
+        calc.pressClearKey();
+
+        assertEquals("0", calc.readScreen());
+    }
+
+
+
+
+
+
+    //TODO hier weitere Tests erstellen
+
+    @Test
+    @DisplayName("should display correct result when using multiple operations in sequence")
+    void testMultipleOperationsInSequence() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(3);
+        calc.pressBinaryOperationKey("x");  // direkt neue Operation
+        calc.pressDigitKey(2);
+        calc.pressEqualsKey();
+
+        String expected = "16";  // (5 + 3) * 2 = 16
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+
+    @Test
+    @DisplayName("should display correct result when using negative numbers in addition")
+    void testAdditionWithNegativeNumbers() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5);
+        calc.pressNegativeKey();     // -5
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(3);
+        calc.pressEqualsKey();
+
+        String expected = "-2";      // (-5) + 3 = -2
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("pressing equals repeatedly should repeat the last operation with the last operand")
+    void testRepeatEqualsUsesLastOperand() {
+        Calculator calc = new Calculator();
+
+        // 5 + 3 = 8
+        calc.pressDigitKey(5);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(3);
+        calc.pressEqualsKey();
+
+        // erneut '=' -> erwartet 8 + 3 = 11 (d.h. letzte Operation + letzter Operand)
+        calc.pressEqualsKey();
+
+        String expected = "11";
+        String actual = calc.readScreen();
+        assertEquals(expected, actual);
+    }
+
+}
