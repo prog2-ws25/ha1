@@ -23,7 +23,7 @@ class CalculatorTest {
         String expected = "40";
         String actual = calc.readScreen();
 
-        assertEquals(expected, actual);
+        assertEquals(expected, actual); //Test
     }
 
     @Test
@@ -89,6 +89,56 @@ class CalculatorTest {
     }
 
 
-    //TODO hier weitere Tests erstellen
+    //TODO hier weitere Tests  erstellen
+
+    // Dieser Test prüft, ob das Umschalten des Vorzeichens richtig funktioniert
+    @Test
+    @DisplayName("Should switch sign of positive number to negative")
+    void testSwitchSign(){
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5);
+        calc.pressNegativeKey();
+
+        String expected = "-5";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    //Dieser Test prüft, ob der Taschenrechner richtig auf eine Division durch Null reagiert, wenn du 1/x auf 0 drückst
+    @Test
+    @DisplayName("should display error when inverting zero")
+    void testInvertZeroShowsError(){
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(0);
+        calc.pressUnaryOperationKey("1/x");
+
+        String expected = "Error";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    // Dieser Test prüft, ob der Clear-Button sich wie bei einem echten Taschenrechner verhält
+    @Test
+    @DisplayName("Should only clear screen but keep stored value after first clear")
+    void testSingleClearKeepsStoredValue(){
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(8);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(2);
+        calc.pressClearKey();
+
+        calc.pressDigitKey(3);
+        calc.pressEqualsKey();
+
+        String expected = "11";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
 }
 
