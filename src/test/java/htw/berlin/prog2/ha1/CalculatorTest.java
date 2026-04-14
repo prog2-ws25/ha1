@@ -90,5 +90,20 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
-}
+    @Test // test der subtraktion, die funktion fiunktioniert bereits
+    @DisplayName("wennn man 7 - 1 rechnet, sollte 6 rauskommen")
+    void testSubtraction() {
+        Calculator calc = new Calculator();
 
+        calc.pressDigitKey(7);
+        calc.pressBinaryOperationKey("-");
+        calc.pressDigitKey(1);
+        calc.pressEqualsKey();
+
+        String expected = "6";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+    
+}
