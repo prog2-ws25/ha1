@@ -105,5 +105,19 @@ class CalculatorTest {
 
         assertEquals(expected, actual);
     }
-    
+    @Test //wenn man addiert und dann ein egrebnis bekommt und dann eien neue zahl eintippt dnan wird die einfahc ginten dran gehangen
+    @DisplayName("bei der addition von 2 + 3 und dann eingeben von 5 sollte 5 rauskommen")
+    void testNewInputAfterCalculation() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(1);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(3);
+        calc.pressEqualsKey();
+        calc.pressDigitKey(5);
+        String expected = "5";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
 }
