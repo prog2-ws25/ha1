@@ -106,7 +106,7 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
     @Test //wenn man addiert und dann ein egrebnis bekommt und dann eien neue zahl eintippt dnan wird die einfahc ginten dran gehangen
-    @DisplayName("bei der addition von 2 + 3 und dann eingeben von 5 sollte 5 rauskommen")
+    @DisplayName("bei der addition von 2 + 3 und dann eingeben von 5 sollte 5 ")
     void testNewInputAfterCalculation() {
         Calculator calc = new Calculator();
         calc.pressDigitKey(1);
@@ -119,5 +119,14 @@ class CalculatorTest {
 
         assertEquals(expected, actual);
     }
-
+    @Test //wenn man eine zahl durhc 0 tie würde dann müsste error kommen aber es kommt kein error.
+    @DisplayName("should display error when inverting zero")
+    void testInversionOfZero() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(0);
+        calc.pressUnaryOperationKey("1/x");
+        String expected = "Error";
+        String actual = calc.readScreen();
+        assertEquals(expected, actual);
+    }
 }
