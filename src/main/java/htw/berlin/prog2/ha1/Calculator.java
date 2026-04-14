@@ -83,7 +83,7 @@ public class Calculator {
         screen = Double.toString(result);
         if(screen.equals("NaN")) screen = "Error";
         if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
-
+        if(screen.equals("Infinity")) screen = "Error"; //bugfix: wenn man eien zahl durch 0 teilt dann erscheitn infitny obwohl error erschienen müsste
     }
 
     /**
@@ -129,5 +129,6 @@ public class Calculator {
         if(screen.equals("Infinity")) screen = "Error";
         if(screen.endsWith(".0")) screen = screen.substring(0,screen.length()-2);
         if(screen.contains(".") && screen.length() > 11) screen = screen.substring(0, 10);
+        if(!screen.equals("Error")) latestValue = Double.parseDouble(screen); //wenn kein error da ist, dann soll er sich die zahl auf dme bildschirm merken, weil wenn dann wird eien neue eingab eals neue zahl erkannt(2ter test)
     }
 }

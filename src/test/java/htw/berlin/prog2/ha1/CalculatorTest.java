@@ -90,5 +90,43 @@ class CalculatorTest {
 
 
     //TODO hier weitere Tests erstellen
-}
+    @Test // test der subtraktion, die funktion fiunktioniert bereits
+    @DisplayName("wennn man 7 - 1 rechnet, sollte 6 rauskommen")
+    void testSubtraction() {
+        Calculator calc = new Calculator();
 
+        calc.pressDigitKey(7);
+        calc.pressBinaryOperationKey("-");
+        calc.pressDigitKey(1);
+        calc.pressEqualsKey();
+
+        String expected = "6";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+    @Test //wenn man addiert und dann ein egrebnis bekommt und dann eien neue zahl eintippt dnan wird die einfahc ginten dran gehangen
+    @DisplayName("bei der addition von 2 + 3 und dann eingeben von 5 sollte 5 ")
+    void testNewInputAfterCalculation() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(1);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(3);
+        calc.pressEqualsKey();
+        calc.pressDigitKey(5);
+        String expected = "5";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+    @Test //wenn man eine zahl durhc 0 tie würde dann müsste error kommen aber es kommt kein error.
+    @DisplayName("should display error when inverting zero")
+    void testInversionOfZero() {
+        Calculator calc = new Calculator();
+        calc.pressDigitKey(0);
+        calc.pressUnaryOperationKey("1/x");
+        String expected = "Error";
+        String actual = calc.readScreen();
+        assertEquals(expected, actual);
+    }
+}
