@@ -89,6 +89,43 @@ class CalculatorTest {
     }
 
 
-    //TODO hier weitere Tests erstellen
+
+    @Test
+    @DisplayName("should multiply two numbers")
+    void shouldMultiplyTwoNumbers() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(6);
+        calc.pressBinaryOperationKey("x");
+        calc.pressDigitKey(7);
+        calc.pressEqualsKey();
+
+        String result = calc.readScreen();
+        assertEquals("42", result);
+    }
+
+    @Test
+    @DisplayName("should do nothing when equals is pressed without operation")
+    void shouldDoNothingWhenEqualsPressedWithoutOperation() {
+        Calculator calc = new Calculator();
+
+        calc.pressEqualsKey();
+
+        assertEquals("0", calc.readScreen());
+    }
+    @Test
+    @DisplayName("should clear second entered number but keep first value and operation")
+    void shouldClearSecondEnteredNumber() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(5);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(4);
+        calc.pressClearKey();
+        calc.pressDigitKey(3);
+        calc.pressEqualsKey();
+
+        assertEquals("8", calc.readScreen());
+    }
 }
 
