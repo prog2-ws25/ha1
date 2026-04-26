@@ -88,7 +88,59 @@ class CalculatorTest {
         assertEquals(expected, actual);
     }
 
+    @Test
+    @DisplayName("should show result after subtracting two numbers")
+    void testSubtraction() {
+        Calculator calc = new Calculator();
 
-    //TODO hier weitere Tests erstellen
+        calc.pressDigitKey(8);
+        calc.pressBinaryOperationKey("-");
+        calc.pressDigitKey(4);
+        calc.pressEqualsKey();
+
+        String expected ="4";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+
+    }
+
+    @Test
+    @DisplayName("should start a new calculation after pressing Equals")
+    void testNewCalculationAfterNewEquals() {
+        Calculator calc = new Calculator();
+
+        // Erste Rechnung
+        calc.pressDigitKey(2);
+        calc.pressBinaryOperationKey("+");
+        calc.pressDigitKey(4);
+        calc.pressEqualsKey();
+
+        // Danach sollte mit einer neuen Angabe eine neue Rechnung auch beginnen
+        calc.pressDigitKey(8);
+
+        String expected = "8"; //neue Eingabe
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("should clear error when typing new number after error")
+    void testClearAfterError() {
+        Calculator calc = new Calculator();
+
+        calc.pressDigitKey(9);
+        calc.pressNegativeKey();
+        calc.pressUnaryOperationKey("√"); // Error
+        calc.pressDigitKey(2); // neue Eingabe nach Error
+
+        String expected = "2";
+        String actual = calc.readScreen();
+
+        assertEquals(expected, actual);
+    }
+
+
 }
 
